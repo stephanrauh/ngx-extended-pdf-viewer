@@ -4,7 +4,7 @@
   "channels": {
     "bleedingEdge": {
       "bundle": "bleeding-edge",
-      "pdfjsBuildVersion": "7.0.1319",
+      "pdfjsBuildVersion": "7.0.1320",
       "upstream": {
         "project": "mozilla/pdf.js",
         "repository": "https://github.com/mozilla/pdf.js",
@@ -16,8 +16,8 @@
       "fork": {
         "repository": "https://github.com/stephanrauh/pdf.js",
         "branch": "bleeding-edge",
-        "commit": "d0656b6236d4be87e0e3611083f581cf0977864a",
-        "committedAt": "2026-11-27T00:02:41+01:00"
+        "commit": "9bd44d63295cb4b8e9acefc2d613b3c668c07318",
+        "committedAt": "2026-12-01T21:30:47+01:00"
       },
       "securityFixes": [
         {
@@ -45,7 +45,7 @@
     },
     "stable": {
       "bundle": "assets",
-      "pdfjsBuildVersion": "6.5.1530",
+      "pdfjsBuildVersion": "6.5.1531",
       "upstream": {
         "project": "mozilla/pdf.js",
         "repository": "https://github.com/mozilla/pdf.js",
@@ -57,8 +57,8 @@
       "fork": {
         "repository": "https://github.com/stephanrauh/pdf.js",
         "branch": "6.5",
-        "commit": "e90d24ae0482fc9a796d65f2b381f39902cfd6fc",
-        "committedAt": "2026-11-27T00:03:15+01:00"
+        "commit": "3120d182246c83f03f98cac9fab52139d89c5e86",
+        "committedAt": "2026-12-01T21:31:21+01:00"
       },
       "securityFixes": [
         {
