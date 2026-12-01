@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { CSP_NONCE } from '@angular/core';
 import { PDFScriptLoaderService } from './pdf-script-loader.service';
 import { PdfCspPolicyService } from './pdf-csp-policy.service';
-import { pdfDefaultOptions } from './options/pdf-default-options';
+import { getVersionSuffix, pdfDefaultOptions } from './options/pdf-default-options';
 import { PdfJsModulePool } from './pdfjs-module-pool.service';
 
 describe('PDFScriptLoaderService', () => {
@@ -586,6 +586,22 @@ describe('PDFScriptLoaderService', () => {
       await expect(pending).resolves.toBe(true);
       expect(fromFile).toHaveBeenCalled();
       fromFile.mockRestore();
+    });
+
+    // #3319 The probe file has no version in its name. A cached copy from 29.x or
+    // older only checks Promise.withResolvers and sends Chrome 120 to the modern bundle.
+    it('loads the probe file with the engine version, so no stale cached copy is used', () => {
+      const appended = jest.spyOn(document.body, 'appendChild').mockImplementation((node) => node);
+      try {
+        (service as any).loadProbeFromFile();
+        const script = appended.mock.calls[0][0] as HTMLScriptElement;
+        const assets = pdfDefaultOptions.assetsFolder;
+        expect(mockCspPolicyService.addTrustedJavaScript).toHaveBeenCalledWith(script, `${assets}/op-chaining-support.js?v=${getVersionSuffix(assets)}`);
+        // a classic script: the probe must run in old browsers that can't handle modules
+        expect(script.type).toBe('text/javascript');
+      } finally {
+        appended.mockRestore();
+      }
     });
 
     it('ignores violations that were not caused by the probe', async () => {

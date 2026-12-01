@@ -203,7 +203,15 @@ new (function () {
    */
   private loadProbeFromFile(): Promise<boolean> {
     return new Promise((resolve) => {
-      const script = this.createScriptElement(pdfDefaultOptions.assetsFolder + '/op-chaining-support.js');
+      // #3319 modified by ngx-extended-pdf-viewer
+      // Unlike the bundles, the probe has no version in its file name, so a browser,
+      // CDN or service-worker cache can keep serving the copy of an older release.
+      // Until 29.x it only checked Promise.withResolvers, which lets Chrome 119-121
+      // pass and load the modern bundle, which then dies on the missing `Iterator`.
+      // The version parameter makes every release fetch its own probe.
+      const assets = pdfDefaultOptions.assetsFolder;
+      const script = this.createScriptElement(`${assets}/op-chaining-support.js?v=${getVersionSuffix(assets)}`);
+      // #3319 end of modification by ngx-extended-pdf-viewer
       script.onload = () => {
         script.remove();
         script.onload = null;
