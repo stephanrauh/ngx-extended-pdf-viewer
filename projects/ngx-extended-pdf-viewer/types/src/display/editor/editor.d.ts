@@ -45,6 +45,14 @@ export class AnnotationEditor {
     static get _defaultLineColor(): any;
     static deleteAnnotationElement(editor: any): void;
     /**
+     * #3320 modified by ngx-extended-pdf-viewer
+     * The editor classes outlive the viewer. When the viewer whose event bus
+     * they use is destroyed, forget it and its l10n, so it can be garbage
+     * collected. AnnotationEditorLayer sets them again for the next viewer.
+     * @param {EventBus} eventBus - the event bus of the destroyed viewer
+     */
+    static _ngxReleaseViewer(eventBus: EventBus): void;
+    /**
      * Initialize the l10n stuff for this type of editor.
      * @param {object} l10n
      */
