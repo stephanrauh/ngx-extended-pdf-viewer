@@ -3788,6 +3788,15 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
           bus.destroy();
         }
         PDFViewerApplication.unbindWindowEvents();
+        // #2329 pdf.js aborts its global AbortController only in testingClose(). Every listener registered with
+        // its signal (e.g. the abort listener of the PDFViewer) kept the destroyed viewer in memory, because the
+        // next viewer reuses the module and with it PDFViewerApplication. The module copy is returned to the pool
+        // only after this cleanup, so no other viewer uses the signal yet. The next viewer gets a new controller;
+        // the caret browsing mode was created with the old signal, so the next viewer creates a new one, too.
+        const app = PDFViewerApplication as unknown as { _globalAbortController: AbortController | null; _caretBrowsing: unknown };
+        app._globalAbortController?.abort();
+        app._globalAbortController = new AbortController();
+        app._caretBrowsing = null;
         PDFViewerApplication?._cleanup();
         // #3131 Only clear eventBus if it hasn't been replaced by a new component's
         // initialization during the await above. Otherwise we destroy the new
