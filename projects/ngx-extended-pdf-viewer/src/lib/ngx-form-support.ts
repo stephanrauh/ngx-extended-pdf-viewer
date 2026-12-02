@@ -48,7 +48,9 @@ export class NgxFormSupport {
         this.registerXFAField(element, value, initialValueFromPDF),
     };
     this.hooks = hooks;
-    this.attachToLinkService();
+    // #3320 don't attach to the link service yet: when the viewer reuses the module of a destroyed viewer,
+    // PDFViewerApplication still holds the destroyed viewer's link service until pdf.js has initialized.
+    // Hooks written there kept this viewer in memory after it had been destroyed. onLoaded attaches them.
     // the page-wide hooks remain for bundles that don't know the link service hooks yet
     Object.assign(globalThis, hooks);
   }
@@ -63,6 +65,19 @@ export class NgxFormSupport {
     if (linkService && this.hooks) {
       linkService.ngxFormSupport = this.hooks;
     }
+  }
+
+  /**
+   * #3320 Removes the hooks from the link service when the viewer is destroyed. The hooks know the component,
+   * so a link service that outlives the viewer would keep the whole viewer in memory.
+   */
+  public detachFromLinkService(): void {
+    const linkService = this.PDFViewerApplication?.pdfLinkService;
+    if (linkService && this.hooks && linkService.ngxFormSupport === this.hooks) {
+      delete linkService.ngxFormSupport;
+    }
+    this.hooks = undefined;
+    this.PDFViewerApplication = undefined;
   }
 
   private registerAcroformField(

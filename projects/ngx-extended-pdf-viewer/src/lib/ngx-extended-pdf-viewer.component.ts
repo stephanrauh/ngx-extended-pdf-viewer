@@ -3761,6 +3761,7 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
         // #802 clear the form data; otherwise the "download" dialogs opens
         PDFViewerApplication.pdfDocument?.annotationStorage?.resetModified();
         this.formSupport?.reset();
+        this.formSupport?.detachFromLinkService();
         (this.formSupport as any) = undefined;
         (PDFViewerApplication.onError as any) = undefined;
 

@@ -101,6 +101,42 @@ describe('NgxFormSupport', () => {
       expect(updateFirst).toHaveBeenCalledWith('12R', { value: 'x' });
       expect(updateSecond).not.toHaveBeenCalled();
     });
+
+    it("doesn't write its hooks into the link service of a destroyed viewer that reused the module (#3320)", () => {
+      // the pooled module still holds the previous viewer's link service until pdf.js has initialized
+      const staleLinkService = {} as any;
+      const app = { pdfLinkService: staleLinkService } as any;
+
+      formSupport.registerFormSupportWithPdfjs(app);
+
+      expect(staleLinkService.ngxFormSupport).toBeUndefined();
+    });
+  });
+
+  describe('detachFromLinkService()', () => {
+    it('removes its hooks from the link service, so the destroyed viewer can be garbage collected (#3320)', () => {
+      const app = {} as any;
+      formSupport.registerFormSupportWithPdfjs(app);
+      app.pdfLinkService = {};
+      formSupport.attachToLinkService();
+      expect(app.pdfLinkService.ngxFormSupport).toBeDefined();
+
+      formSupport.detachFromLinkService();
+
+      expect('ngxFormSupport' in app.pdfLinkService).toBe(false);
+    });
+
+    it('leaves the hooks of another viewer alone', () => {
+      const app = {} as any;
+      formSupport.registerFormSupportWithPdfjs(app);
+      app.pdfLinkService = {};
+      const otherHooks = {};
+      app.pdfLinkService.ngxFormSupport = otherHooks;
+
+      formSupport.detachFromLinkService();
+
+      expect(app.pdfLinkService.ngxFormSupport).toBe(otherHooks);
+    });
   });
 
   describe('registerAcroformField()', () => {
