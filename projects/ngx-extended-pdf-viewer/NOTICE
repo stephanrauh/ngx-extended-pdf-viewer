@@ -33,15 +33,15 @@ customizations and enhancements for Angular integration.
 
   bleeding-edge/
     based on Mozilla pdf.js 6.5.438 (v6.5.438, commit 0a4153349dc473ba950fc17941c5ca7eda43c1de)
-    built from https://github.com/stephanrauh/pdf.js branch bleeding-edge, commit c9d8fa89b82ccc563589616826183993dd53d801
-    bundled build version: 7.0.1322 (fork build number, not an upstream release)
+    built from https://github.com/stephanrauh/pdf.js branch bleeding-edge, commit a80ab7c592b5b985f9374cdf987e320c477b7368
+    bundled build version: 7.0.1323 (fork build number, not an upstream release)
     security fix applied ahead of upstream: CVE-2026-16633 (merge,
       fixed upstream in pdf.js 6.2.108) - https://github.com/mozilla/pdf.js/security/advisories/GHSA-hq66-cqwq-w95j
 
   assets/
     based on Mozilla pdf.js 6.5.438 (v6.5.438, commit 0a4153349dc473ba950fc17941c5ca7eda43c1de)
-    built from https://github.com/stephanrauh/pdf.js branch 6.5, commit 6dae9521b8be297cbb86db7a10ca8acb4cdd3fa3
-    bundled build version: 6.5.1533 (fork build number, not an upstream release)
+    built from https://github.com/stephanrauh/pdf.js branch 6.5, commit 1e2ce1b3463c68e9a6b7139f9f0377f4d4ade700
+    bundled build version: 6.5.1534 (fork build number, not an upstream release)
     security fix applied ahead of upstream: CVE-2026-16633 (merge,
       fixed upstream in pdf.js 6.2.108) - https://github.com/mozilla/pdf.js/security/advisories/GHSA-hq66-cqwq-w95j
 
