@@ -21,10 +21,15 @@ export class PdfCspPolicyService {
     }
     const ttWindow = globalThis as unknown as TrustedTypesWindow;
     if (ttWindow.trustedTypes) {
-      this.sanitizer = ttWindow.trustedTypes.createPolicy('pdf-viewer', {
+      // #3322 modified by ngx-extended-pdf-viewer
+      // A page has one 'pdf-viewer' policy: unless the CSP says 'allow-duplicates', creating it a
+      // second time throws. So it's shared page-wide, like the browser keeps it, by every Angular
+      // application on the page - and by an application that is destroyed and started again.
+      this.sanitizer = (globalThis as any).ngxPdfViewerTrustedTypesPolicy ??= ttWindow.trustedTypes.createPolicy('pdf-viewer', {
         createHTML: (input) => input,
         createScriptURL: (input) => input,
       });
+      // #3322 end of modification by ngx-extended-pdf-viewer
     }
   }
 

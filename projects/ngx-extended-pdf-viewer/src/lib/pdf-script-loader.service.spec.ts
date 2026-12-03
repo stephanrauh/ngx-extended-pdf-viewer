@@ -32,6 +32,7 @@ describe('PDFScriptLoaderService', () => {
     delete (globalThis as any).ngxExtendedPdfViewerCanRunModernJSCode;
     delete (globalThis as any).setNgxExtendedPdfViewerSource;
     delete (globalThis as any).pdfjsLib;
+    delete (globalThis as any).ngxPdfJsModules;
   });
 
   afterEach(() => {
@@ -42,6 +43,7 @@ describe('PDFScriptLoaderService', () => {
     delete (globalThis as any).ngxExtendedPdfViewerCanRunModernJSCode;
     delete (globalThis as any).setNgxExtendedPdfViewerSource;
     delete (globalThis as any).pdfjsLib;
+    delete (globalThis as any).ngxPdfJsModules;
 
     // Reset service state
     service.ngxExtendedPdfViewerIncompletelyInitialized = true;
@@ -489,6 +491,52 @@ describe('PDFScriptLoaderService', () => {
       expect(await loaded).toBe(false);
       expect(service.PDFViewerApplication).toBeUndefined();
       expect(pool['copies'].map((c: any) => c.inUse)).toEqual([false]);
+    });
+
+    // #3322 the browser evaluates a module once per URL and page: a pool of its own would ask for the plain URL again,
+    // and the module, already evaluated, would never announce itself.
+    it('shares the copies with the pool of another application on the page', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const ofAnotherApplication = new PdfJsModulePool();
+      const load = fakeLoad();
+      await pool.acquire('/assets/viewer.mjs', false, load);
+      await ofAnotherApplication.acquire('/assets/viewer.mjs', false, load);
+
+      expect(load.mock.calls.map(([url]) => url)).toEqual(['/assets/viewer.mjs', '/assets/viewer.mjs?instance=1']);
+    });
+
+    it('lets an application that is started again reuse the copies of the destroyed one', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const load = fakeLoad();
+      const copy = await pool.acquire('/assets/viewer.mjs', false, load);
+      pool.release(copy);
+      pool.ngOnDestroy();
+
+      const restarted = new PdfJsModulePool();
+      expect(await restarted.acquire('/assets/viewer.mjs', false, load)).toBe(copy);
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it('serializes the loads of all applications on the page', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const ofAnotherApplication = new PdfJsModulePool();
+      let finishFirst!: () => void;
+      const order: string[] = [];
+      const first = pool.acquire('/assets/viewer.mjs', false, async (url) => {
+        order.push('start ' + url);
+        await new Promise<void>((resolve) => (finishFirst = resolve));
+        order.push('end ' + url);
+        return fakeLoad()(url);
+      });
+      const second = ofAnotherApplication.acquire('/assets/viewer.mjs', false, async (url) => {
+        order.push('start ' + url);
+        return fakeLoad()(url);
+      });
+      await new Promise((resolve) => setTimeout(resolve));
+      finishFirst();
+      await Promise.all([first, second]);
+
+      expect(order).toEqual(['start /assets/viewer.mjs', 'end /assets/viewer.mjs', 'start /assets/viewer.mjs?instance=1']);
     });
 
     it("doesn't reserve a copy for a viewer that was destroyed during the capability probe", async () => {

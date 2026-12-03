@@ -32,23 +32,30 @@ interface PooledCopy {
  * Loads run one at a time: the module announces itself with a document-wide event that
  * doesn't say which copy sent it.
  *
+ * #3322 The copies and the queue are page-wide (`globalThis.ngxPdfJsModules`), not per pool: the
+ * browser evaluates a module only once per URL and page, so a module it has loaded doesn't
+ * announce itself again. A second Angular application on the page, or an application that is
+ * destroyed and started again (micro-frontends), has a pool of its own. With copies of its own,
+ * it asked for the plain URL again, and its viewer waited forever.
+ *
  * Internal - not part of the public API.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class PdfJsModulePool implements OnDestroy {
-  private readonly copies: PooledCopy[] = [];
-
-  /** serializes the loads */
-  private queue: Promise<unknown> = Promise.resolve();
+  /** the module copies of every application on the page */
+  private get copies(): PooledCopy[] {
+    return pageWideModules().copies;
+  }
 
   /**
    * Hands out a free copy of the module at `path`, or loads a new one.
    * @param load loads the module from the given URL and resolves with what it announced
    */
   public acquire(path: string, forceReload: boolean, load: (url: string) => Promise<PdfJsModuleCopy>): Promise<PdfJsModuleCopy> {
-    const result = this.queue.then(async () => {
+    const modules = pageWideModules();
+    const result = modules.queue.then(async () => {
       const free = this.copies.find((c) => c.path === path && !c.inUse);
       if (free) {
         free.inUse = true;
@@ -61,7 +68,7 @@ export class PdfJsModulePool implements OnDestroy {
       return copy;
     });
     // a failed load mustn't block the viewers after it
-    this.queue = result.catch(() => undefined);
+    modules.queue = result.catch(() => undefined);
     return result;
   }
 
@@ -87,4 +94,15 @@ export class PdfJsModulePool implements OnDestroy {
       e.remove();
     });
   }
+}
+
+interface PageWideModules {
+  copies: PooledCopy[];
+  /** serializes the loads of every application on the page */
+  queue: Promise<unknown>;
+}
+
+/** #3322 like the browser's module cache, the copies are shared by every application on the page and outlive them */
+function pageWideModules(): PageWideModules {
+  return ((globalThis as any).ngxPdfJsModules ??= { copies: [], queue: Promise.resolve() });
 }

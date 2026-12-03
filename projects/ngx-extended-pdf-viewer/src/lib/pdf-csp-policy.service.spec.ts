@@ -10,6 +10,7 @@ describe('PdfCspPolicyService', () => {
   beforeEach(() => {
     service = new PdfCspPolicyService();
     originalTrustedTypes = (globalThis as any).trustedTypes;
+    delete (globalThis as any).ngxPdfViewerTrustedTypesPolicy;
   });
 
   afterEach(() => {
@@ -18,6 +19,7 @@ describe('PdfCspPolicyService', () => {
     } else {
       (globalThis as any).trustedTypes = originalTrustedTypes;
     }
+    delete (globalThis as any).ngxPdfViewerTrustedTypesPolicy;
   });
 
   // #3264 Applications that replace `style-src 'unsafe-inline'` with a nonce need it
@@ -53,6 +55,20 @@ describe('PdfCspPolicyService', () => {
   });
 
   describe('init method', () => {
+    // #3322 a page has one 'pdf-viewer' policy; creating it twice throws under a Trusted Types CSP
+    it('shares the policy with the services of other applications on the page', () => {
+      const mockPolicy = { createHTML: jest.fn(), createScriptURL: jest.fn() };
+      const mockCreatePolicy = jest.fn(() => mockPolicy);
+      (globalThis as any).trustedTypes = { createPolicy: mockCreatePolicy };
+      const ofAnotherApplication = new PdfCspPolicyService();
+
+      service.init();
+      ofAnotherApplication.init();
+
+      expect(mockCreatePolicy).toHaveBeenCalledTimes(1);
+      expect((ofAnotherApplication as any).sanitizer).toBe(mockPolicy);
+    });
+
     it('should create policy with name pdf-viewer when trustedTypes is available', () => {
       const mockPolicy = {
         createHTML: jest.fn((input: string) => input),
