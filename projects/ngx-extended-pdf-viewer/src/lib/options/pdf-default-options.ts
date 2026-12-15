@@ -5,7 +5,7 @@ const isEdge = typeof navigator === 'undefined' || /Edge\/\d./i.test(navigator.u
 const needsES5 = typeof ReadableStream === 'undefined' || typeof Promise['allSettled'] === 'undefined';
 
 export const pdfjsVersion = '6.5.1534';
-export const pdfjsBleedingEdgeVersion = '7.0.1323';
+export const pdfjsBleedingEdgeVersion = '7.0.1569';
 export function getVersionSuffix(folder: string): string {
   if (folder?.includes('bleeding-edge')) {
     return pdfjsBleedingEdgeVersion;
@@ -133,6 +133,11 @@ export const pdfDefaultOptions = {
   disableRange: false,
   disableStream: true,
   isOffscreenCanvasSupported: true,
+  /**
+   * The maximum image size in total pixels (width * height); -1 = no limit.
+   * @deprecated pdf.js 7.0 removed this option: the bleeding-edge engine
+   * ignores it. It still works with the stable pdf.js 6.5 engine.
+   */
   maxImageSize: -1,
   pdfBug: false,
   verbosity: 1,

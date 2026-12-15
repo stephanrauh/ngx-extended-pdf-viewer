@@ -103,11 +103,13 @@ ngx-extended-pdf-viewer {
       }
 
       & {
-        margin: -1px;
-        padding: 1px;
-        background-color: $highlight;
+        // pdf.js 7.0: in screen pixels, whatever the text layer zoom (1px on 6.x)
+        margin: calc(-1 * var(--text-layer-screen-px, 1px));
+        padding: var(--text-layer-screen-px, 1px);
+        --highlight-color: #{$highlight};
+        background-color: var(--highlight-color);
         backdrop-filter: var(--highlight-backdrop-filter);
-        border-radius: 4px;
+        border-radius: var(--highlight-radius, 4px);
       }
 
       &.appended {
@@ -126,11 +128,11 @@ ngx-extended-pdf-viewer {
       }
 
       &.begin {
-        border-radius: 4px 0 0 4px;
+        border-radius: var(--highlight-radius, 4px) 0 0 var(--highlight-radius, 4px);
       }
 
       &.end {
-        border-radius: 0 4px 4px 0;
+        border-radius: 0 var(--highlight-radius, 4px) var(--highlight-radius, 4px) 0;
       }
 
       &.middle {
@@ -143,7 +145,8 @@ ngx-extended-pdf-viewer {
         // opposite of what you want (the selected match should stand out). The
         // alpha now lives in $highlight-selected / the color*.selected colours,
         // so the selected match is darker than the rest.
-        background-color: $highlight-selected;
+        --highlight-color: #{$highlight-selected};
+        background-color: var(--highlight-color);
         backdrop-filter: var(--highlight-selected-backdrop-filter);
       }
 
@@ -151,24 +154,29 @@ ngx-extended-pdf-viewer {
       // Multi-color highlights for "find multiple words" feature.
       // Each search term gets a distinct color (up to 5 colors, then wraps).
       &.color0 {
-        background-color: rgba(180, 0, 170, 0.35);
-        &.selected { background-color: rgba(180, 0, 170, 0.6); }
+        --highlight-color: rgba(180, 0, 170, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(180, 0, 170, 0.6); background-color: var(--highlight-color); }
       }
       &.color1 {
-        background-color: rgba(0, 125, 0, 0.35);
-        &.selected { background-color: rgba(0, 125, 0, 0.6); }
+        --highlight-color: rgba(0, 125, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(0, 125, 0, 0.6); background-color: var(--highlight-color); }
       }
       &.color2 {
-        background-color: rgba(0, 80, 255, 0.35);
-        &.selected { background-color: rgba(0, 80, 255, 0.6); }
+        --highlight-color: rgba(0, 80, 255, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(0, 80, 255, 0.6); background-color: var(--highlight-color); }
       }
       &.color3 {
-        background-color: rgba(230, 0, 0, 0.35);
-        &.selected { background-color: rgba(230, 0, 0, 0.6); }
+        --highlight-color: rgba(230, 0, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(230, 0, 0, 0.6); background-color: var(--highlight-color); }
       }
       &.color4 {
-        background-color: rgba(230, 100, 0, 0.35);
-        &.selected { background-color: rgba(230, 100, 0, 0.6); }
+        --highlight-color: rgba(230, 100, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(230, 100, 0, 0.6); background-color: var(--highlight-color); }
       }
       // #3168 end of modification by ngx-extended-pdf-viewer
     }
@@ -178,7 +186,8 @@ ngx-extended-pdf-viewer {
       --custom-highlight-selected-bg-color: rgba(0, 0, 180, 0.6);
       --highlight-backdrop-filter: none;
       --highlight-selected-backdrop-filter: none;
-      background-color: var(--custom-highlight-bg-color);
+      --highlight-color: var(--custom-highlight-bg-color);
+      background-color: var(--highlight-color);
 
       &.appended {
         position: initial;
@@ -189,11 +198,11 @@ ngx-extended-pdf-viewer {
       }
 
       &.begin {
-        border-radius: 4px 0 0 4px;
+        border-radius: var(--highlight-radius, 4px) 0 0 var(--highlight-radius, 4px);
       }
 
       &.end {
-        border-radius: 0 4px 4px 0;
+        border-radius: 0 var(--highlight-radius, 4px) var(--highlight-radius, 4px) 0;
       }
 
       &.middle {
@@ -201,30 +210,36 @@ ngx-extended-pdf-viewer {
       }
 
       &.selected {
-        background-color: var(--custom-highlight-selected-bg-color);
+        --highlight-color: var(--custom-highlight-selected-bg-color);
+        background-color: var(--highlight-color);
         backdrop-filter: var(--highlight-selected-backdrop-filter);
       }
 
       // #3168 modified by ngx-extended-pdf-viewer
       &.color0 {
-        background-color: rgba(180, 0, 170, 0.35);
-        &.selected { background-color: rgba(180, 0, 170, 0.6); }
+        --highlight-color: rgba(180, 0, 170, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(180, 0, 170, 0.6); background-color: var(--highlight-color); }
       }
       &.color1 {
-        background-color: rgba(0, 125, 0, 0.35);
-        &.selected { background-color: rgba(0, 125, 0, 0.6); }
+        --highlight-color: rgba(0, 125, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(0, 125, 0, 0.6); background-color: var(--highlight-color); }
       }
       &.color2 {
-        background-color: rgba(0, 80, 255, 0.35);
-        &.selected { background-color: rgba(0, 80, 255, 0.6); }
+        --highlight-color: rgba(0, 80, 255, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(0, 80, 255, 0.6); background-color: var(--highlight-color); }
       }
       &.color3 {
-        background-color: rgba(230, 0, 0, 0.35);
-        &.selected { background-color: rgba(230, 0, 0, 0.6); }
+        --highlight-color: rgba(230, 0, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(230, 0, 0, 0.6); background-color: var(--highlight-color); }
       }
       &.color4 {
-        background-color: rgba(230, 100, 0, 0.35);
-        &.selected { background-color: rgba(230, 100, 0, 0.6); }
+        --highlight-color: rgba(230, 100, 0, 0.35);
+        background-color: var(--highlight-color);
+        &.selected { --highlight-color: rgba(230, 100, 0, 0.6); background-color: var(--highlight-color); }
       }
       // #3168 end of modification by ngx-extended-pdf-viewer
     }
@@ -276,6 +291,47 @@ ngx-extended-pdf-viewer {
     canvas {
       position: absolute;
       transform-origin: 0% 0%;
+    }
+  }
+
+  // pdf.js 7.0 (bleeding edge): the engine lays the text layer out in unzoomed
+  // page units (font sizes, positions) and the whole layer is zoomed by the
+  // page scale. The class is set by the component for engines >= 7.0 only:
+  // the 6.x engine scales its spans itself and must not be zoomed twice.
+  .pdf-js-layer-zoom .textLayer {
+    --layer-zoom: var(--total-scale-factor, 1);
+    // Keeps highlight decorations and debug borders independent of PDF zoom.
+    --text-layer-screen-px: calc(1px / var(--layer-zoom));
+    --highlight-radius: calc(4 * var(--text-layer-screen-px));
+    zoom: var(--layer-zoom);
+
+    // Show the glyph boxes of the text layer fonts, see `#textlayer=visible`.
+    &.debugFonts {
+      // Blend the glyphs with the page so they show on any background.
+      mix-blend-mode: difference;
+    }
+
+    &.debugFonts span {
+      color: cyan;
+    }
+
+    &.textLayerFonts {
+      font-kerning: normal;
+      font-variant-ligatures: none;
+    }
+
+    [data-vertical] {
+      writing-mode: vertical-rl;
+      // Sideways glyphs retain the generated font's fractional advances.
+      text-orientation: sideways;
+      cursor: vertical-text;
+    }
+
+    // Paint the outline without breaking kerning across an inline highlight.
+    &.textLayerFonts :is(.highlight, .customHighlight) {
+      margin: 0;
+      padding: 0;
+      box-shadow: 0 0 0 var(--text-layer-screen-px) var(--highlight-color);
     }
   }
 }

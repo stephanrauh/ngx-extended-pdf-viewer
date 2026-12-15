@@ -1484,6 +1484,15 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
     return fullVersion.substring(0, pos).replace('.', '-');
   }
 
+  /**
+   * pdf.js 7.0 lays the text layer out in unzoomed page units and scales it
+   * with CSS `zoom`. The `pdf-js-layer-zoom` class switches on the matching
+   * CSS; the older engine must not get it, or its text layer is scaled twice.
+   */
+  public get usesLayerZoom(): boolean {
+    return isPdfjsVersionAtLeast(7, 0);
+  }
+
   public get enableSignatureEditor(): boolean {
     return pdfDefaultOptions.enableSignatureEditor;
   }

@@ -252,7 +252,7 @@ pdfjs-find-not-found = Vārdkopa nav atrasta
 
 pdfjs-page-scale-width = Lapas platumā
 pdfjs-page-scale-fit = Ietilpinot lapu
-pdfjs-page-scale-auto = Automātiskais izmērs
+pdfjs-page-scale-auto = Automātiska tālummaiņa
 pdfjs-page-scale-actual = Patiesais izmērs
 # Variables:
 #   $scale (Number) - percent value for page scale
@@ -407,7 +407,7 @@ pdfjs-editor-comments-sidebar-close-button =
 pdfjs-editor-comments-sidebar-close-button-label = Aizvērt sānu joslu
 # Instructional copy to add a comment by selecting text or an annotations.
 pdfjs-editor-comments-sidebar-no-comments1 = Redzat kaut ko ievērības cienīgu? Iezīmējiet to un atstājiet komentāru.
-pdfjs-editor-comments-sidebar-no-comments-link = Uzziniet vairāk
+pdfjs-editor-comments-sidebar-no-comments-link = Uzzināt vairāk
 
 ## Alt-text dialog
 
@@ -792,9 +792,9 @@ pdfjs-digital-signature-properties-banner-revoked =
 ## untrusted/expired/revoked, but that's surfaced on the cert row
 ## below), or it failed, or its sub-format isn't supported.
 
-pdfjs-digital-signature-properties-status-verified = Statuss: Paraksts verificēts
+pdfjs-digital-signature-properties-status-verified = Stāvoklis: paraksts apliecināts
 pdfjs-digital-signature-properties-status-invalid = Statuss: Paraksts nederīgs
-pdfjs-digital-signature-properties-status-unknown = Statuss: Nevar verificēt (neatbalstīts)
+pdfjs-digital-signature-properties-status-unknown = Stāvoklis: nevar apliecināt (neatbalstīts)
 
 ## Per-signature certificate row. The variants with an issuer / date in
 ## parentheses embed fully-localized context — no English fall-through.

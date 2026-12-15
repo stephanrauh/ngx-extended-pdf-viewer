@@ -454,6 +454,7 @@ pdfjs-views-manager-pages-status-action-label =
        *[other] { $count } избрани
     }
 pdfjs-views-manager-pages-status-action-button-label = Управление
+pdfjs-views-manager-pages-status-delete-button-label = Изтриване
 pdfjs-views-manager-pages-status-export-selected-button-label = Експортиране на избраните…
 # Variables:
 #   $count (Number) - the number of selected pages to be copied.
@@ -679,7 +680,6 @@ pdfjs-views-manager-add-file-button-label = Add file
 pdfjs-views-manager-pages-status-none-action-label = Select pages
 pdfjs-views-manager-pages-status-copy-button-label = Copy
 pdfjs-views-manager-pages-status-cut-button-label = Cut
-pdfjs-views-manager-pages-status-delete-button-label = Delete
 pdfjs-views-manager-status-undo-cut-label =
     { $count ->
         [one] 1 page cut

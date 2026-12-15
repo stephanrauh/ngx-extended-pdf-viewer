@@ -698,6 +698,21 @@ pdfjs-digital-signature-properties-button =
     .title = 数字签名属性
 pdfjs-digital-signature-properties-button-label = 数字签名属性
 
+## Banner shown above the signature list summarising the overall
+## verification state of the document. Each variant is selected by the
+## viewer based on the worst per-signature status; one signature is
+## enough to lower the banner.
+##
+## Variables:
+##   $count (Number) - number of signatures at the worst level.
+
+pdfjs-digital-signature-properties-banner-verified = 文档已签名（数字签名有效）
+pdfjs-digital-signature-properties-banner-unknown = 文档已签名，但有 { $count } 个数字签名无法验证
+pdfjs-digital-signature-properties-banner-untrusted = 文档使用了 { $count } 个不受信任的证书进行签名
+pdfjs-digital-signature-properties-banner-expired = 文档使用了 { $count } 个过期的证书进行签名
+pdfjs-digital-signature-properties-banner-invalid = 文档有 { $count } 个无效的数字签名
+pdfjs-digital-signature-properties-banner-revoked = 文档使用了 { $count } 个已吊销的证书进行签名
+
 ## Per-signature status row. Only three distinct strings are needed:
 ## the signature crypto either verified (the cert chain may still be
 ## untrusted/expired/revoked, but that's surfaced on the cert row
@@ -768,32 +783,6 @@ pdfjs-editor-undo-button-label = Undo
 pdfjs-editor-redo-button =
     .title = Redo
 pdfjs-editor-redo-button-label = Redo
-pdfjs-digital-signature-properties-banner-verified = Document was signed with a valid digital signature
-pdfjs-digital-signature-properties-banner-unknown =
-    { $count ->
-        [one] Document signed but { $count } digital signature could not be verified
-       *[other] Document signed but { $count } digital signatures could not be verified
-    }
-pdfjs-digital-signature-properties-banner-untrusted =
-    { $count ->
-        [one] Document signed with { $count } certificate that is not trusted
-       *[other] Document signed with { $count } certificates that are not trusted
-    }
-pdfjs-digital-signature-properties-banner-expired =
-    { $count ->
-        [one] Document signed with { $count } expired certificate
-       *[other] Document signed with { $count } expired certificates
-    }
-pdfjs-digital-signature-properties-banner-invalid =
-    { $count ->
-        [one] Document has { $count } invalid digital signature
-       *[other] Document has { $count } invalid digital signatures
-    }
-pdfjs-digital-signature-properties-banner-revoked =
-    { $count ->
-        [one] Document signed with { $count } revoked certificate
-       *[other] Document signed with { $count } revoked certificates
-    }
 pdfjs-digital-signature-properties-sub-signatures =
     { $count ->
         [one] Sub-signature ({ $count })

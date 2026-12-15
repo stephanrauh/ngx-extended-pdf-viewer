@@ -29,7 +29,8 @@ export type TextContent = {
   /**
    * - Array of
    * {@link TextItem } and {@link TextMarkedContent } objects. TextMarkedContent
-   * items are included when includeMarkedContent is true.
+   * items are included when `includeMarkedContent` (pdf.js 6.x) or
+   * `enableMarkedContent` (pdf.js 7.0, on by default) is true.
    */
   items: Array<TextItem | TextMarkedContent>;
 };
@@ -329,12 +330,16 @@ export type DocumentInitParameters = {
    * `getOperatorList`, `getTextContent`, and `RenderTask`, when the associated
    * PDF data cannot be successfully parsed, instead of attempting to recover
    * whatever possible of the data. The default value is `false`.
+   * @deprecated pdf.js 7.0 removed this option: the bleeding-edge engine
+   * ignores it. It still works with the stable pdf.js 6.5 engine.
    */
   stopAtErrors: boolean | undefined;
   /**
    * - The maximum allowed image size in total
    * pixels, i.e. width * height. Images above this value will not be rendered.
    * Use -1 for no limit, which is also the default value.
+   * @deprecated pdf.js 7.0 removed this option: the bleeding-edge engine
+   * ignores it. It still works with the stable pdf.js 6.5 engine.
    */
   maxImageSize: number | undefined;
   /**
@@ -571,8 +576,31 @@ export type getTextContentParameters = {
   /**
    * - When true include marked
    * content items in the items array of TextContent. The default is `false`.
+   * @deprecated pdf.js 7.0 replaced it with `enableMarkedContent`, which is
+   * `true` by default. Only the stable pdf.js 6.5 engine reads this option;
+   * pass both to get the same result from either engine.
    */
   includeMarkedContent: boolean | undefined;
+  /**
+   * - When true, the text is *not* normalized (pdf.js 6.x).
+   * The default is `false`.
+   * @deprecated pdf.js 7.0 replaced it with `enableNormalization`, which is
+   * `true` by default. Only the stable pdf.js 6.5 engine reads this option;
+   * pass both to get the same result from either engine.
+   */
+  disableNormalization?: boolean;
+  /**
+   * - pdf.js 7.0: when true, include marked-content items in the items array
+   * of TextContent. The default is `true`. The stable pdf.js 6.5 engine
+   * ignores it and reads `includeMarkedContent` instead.
+   */
+  enableMarkedContent?: boolean;
+  /**
+   * - pdf.js 7.0: when true, the text is normalized. The default is `true`.
+   * The stable pdf.js 6.5 engine ignores it and reads `disableNormalization`
+   * instead.
+   */
+  enableNormalization?: boolean;
 };
 
 /**
