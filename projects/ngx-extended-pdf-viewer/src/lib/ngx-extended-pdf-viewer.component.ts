@@ -80,6 +80,7 @@ import { ZoomType } from './options/zoom-type';
 import { PdfCspPolicyService } from './pdf-csp-policy.service';
 import { PDFScriptLoaderService } from './pdf-script-loader.service';
 import { PdfViewerRegistry } from './pdf-viewer-registry.service';
+import { removeOrphanedPrintContainers } from './pdfjs-module-pool.service';
 import { FocusManagementService } from './focus-management.service';
 import { PageChangeAnnouncer } from './page-change-announcer';
 import { ViewerLocalReferences } from './viewer-local-references';
@@ -144,7 +145,8 @@ export function isIOS(): boolean {
   // #3306 multiple viewers on one page: every viewer has its own copy of pdf.js (via
   // PDFScriptLoaderService) and its own services. The instances an application injects
   // follow the primary viewer (see PdfViewerRegistry).
-  providers: [PDFScriptLoaderService, PDFNotificationService, NgxExtendedPdfViewerService, FocusManagementService],
+  // The keyboard manager holds [ignoreKeyboard], [ignoreKeys] and [acceptKeys], so every viewer needs its own.
+  providers: [PDFScriptLoaderService, PDFNotificationService, NgxExtendedPdfViewerService, FocusManagementService, NgxKeyboardManagerService],
 })
 export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasHeight {
   private readonly formSupport = new NgxFormSupport();
@@ -2529,20 +2531,8 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
             window.addEventListener('keydown', PDFViewerApplication.printKeyDownListener, true);
           }
 
-          const body = document.getElementsByTagName('body');
-          if (body[0]) {
-            const topLevelElements = body[0].children;
-            for (let i = topLevelElements.length - 1; i >= 0; i--) {
-              const e = topLevelElements.item(i);
-              if (e?.id === 'printContainer') {
-                e.remove();
-              }
-            }
-          }
-          const pc = document.getElementById('printContainer');
-          if (pc) {
-            document.getElementsByTagName('body')[0].appendChild(pc);
-          }
+          // pdf.js creates a print container per print job. Another viewer on the page may be printing right now.
+          removeOrphanedPrintContainers();
         }
       }),
     );
@@ -2718,20 +2708,6 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
       'doubleTapZoomsInTextSelectionMode',
       'doubleTapResetsZoomOnSecondDoubleTap',
     ]);
-    // Apply component inputs to pdfDefaultOptions before passing to AppOptions
-    const enablePageReorderingInput = this.enablePageReorderingInput();
-    if (enablePageReorderingInput !== undefined) {
-      pdfDefaultOptions.enablePageReordering = enablePageReorderingInput;
-    }
-    const enableSplitMergeInput = this.enableSplitMergeInput();
-    if (enableSplitMergeInput !== undefined) {
-      pdfDefaultOptions.enableSplitMerge = enableSplitMergeInput;
-    }
-    const enableMergeInput = this.enableMergeInput();
-    if (enableMergeInput !== undefined) {
-      pdfDefaultOptions.enableMerge = enableMergeInput;
-    }
-
     for (const key in pdfDefaultOptions) {
       if (!optionsToIgnore.has(key)) {
         const option = (pdfDefaultOptions as any)[key];
@@ -2742,6 +2718,11 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
         }
       }
     }
+    // #3306 this viewer's inputs go into its own pdf.js options only. Writing them into pdfDefaultOptions, as before,
+    // handed one viewer's [enablePageReordering] to every other viewer on the page.
+    options.set('enablePageReordering', this.enablePageReordering);
+    options.set('enableSplitMerge', this.enableSplitMerge);
+    options.set('enableMerge', this.enableMerge);
     options.set('disablePreferences', true);
     await this.setZoom();
 
@@ -3711,10 +3692,9 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
       }
       // do not run this code on the server
       if (typeof window !== 'undefined') {
-        const pc = document.getElementById('printContainer');
-        if (pc) {
-          pc.remove();
-        }
+        // this viewer's own print job ends with it; the print jobs of other viewers go on
+        const ownPrintContainer = (this.pdfScriptLoaderService.PDFViewerApplication as any)?.printService?.printContainer as Element | undefined;
+        removeOrphanedPrintContainers(ownPrintContainer);
 
         // Restore original color-scheme to avoid polluting the global document
         if (this.originalColorScheme !== null) {
@@ -3865,6 +3845,8 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
   }
 
   private async closeDocument(PDFViewerApplication: IPDFViewerApplication) {
+    // #3241 without a document, there's nothing the error card could refer to
+    this.pdfLoadingError.set(null);
     if (this.pageViewMode() === 'book') {
       const PDFViewerApplication: IPDFViewerApplication = this.pdfScriptLoaderService.PDFViewerApplication;
       PDFViewerApplication?.pdfViewer?.destroyBookMode();

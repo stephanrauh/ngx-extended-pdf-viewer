@@ -9,6 +9,9 @@ import { PdfJsModuleCopy, PdfJsModulePool } from './pdfjs-module-pool.service';
   providedIn: 'root',
 })
 export class PDFScriptLoaderService {
+  /** how long a loaded viewer module may take to announce itself (see loadViewer()) */
+  public static ANNOUNCE_GRACE_MS = 3000;
+
   private _forceUsingLegacyES5 = false;
   public get forceUsingLegacyES5() {
     return this._forceUsingLegacyES5;
@@ -281,15 +284,43 @@ new (function () {
     return assets + artifactPath + versionSuffix + es5 + suffix;
   }
 
+  /**
+   * Loads a copy of the viewer module. It resolves when the module announces itself, and rejects
+   * when the script can't be loaded, or when it has been loaded but doesn't announce itself (the
+   * browser evaluates a module only once per URL). Every viewer after this one waits for the load
+   * (see PdfJsModulePool), so the promise must never stay pending.
+   */
   private loadViewer(viewerUrl: string): Promise<PdfJsModuleCopy> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
+      const script = this.createScriptElement(viewerUrl);
+      let announceTimeout: ReturnType<typeof setTimeout> | undefined;
+      const cleanUp = () => {
+        document.removeEventListener('ngxViewerFileHasBeenLoaded', listener);
+        script.removeEventListener('load', onLoad);
+        script.removeEventListener('error', onError);
+        clearTimeout(announceTimeout);
+      };
       const listener = (event: Event) => {
+        cleanUp();
         const { PDFViewerApplication, PDFViewerApplicationOptions, webViewerLoad } = (event as CustomEvent).detail;
         resolve({ PDFViewerApplication, PDFViewerApplicationOptions, webViewerLoad });
-        document.removeEventListener('ngxViewerFileHasBeenLoaded', listener);
+      };
+      const onError = () => {
+        cleanUp();
+        script.remove();
+        reject(new Error(`ngx-extended-pdf-viewer couldn't load ${viewerUrl}. Check the network tab and the assets folder of your application.`));
+      };
+      // A module announces itself while it's evaluated, and the load event fires after that.
+      // The grace period only guards against browsers that fire the load event early.
+      const onLoad = () => {
+        announceTimeout = setTimeout(() => {
+          cleanUp();
+          reject(new Error(`${viewerUrl} has been loaded, but it hasn't initialized. Maybe the browser had already evaluated it before.`));
+        }, PDFScriptLoaderService.ANNOUNCE_GRACE_MS);
       };
       document.addEventListener('ngxViewerFileHasBeenLoaded', listener, { once: true });
-      const script = this.createScriptElement(viewerUrl);
+      script.addEventListener('load', onLoad);
+      script.addEventListener('error', onError);
       document.getElementsByTagName('head')[0].appendChild(script);
     });
   }

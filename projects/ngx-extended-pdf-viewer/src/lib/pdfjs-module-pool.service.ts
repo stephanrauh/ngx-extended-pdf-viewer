@@ -11,7 +11,7 @@ export interface PdfJsModuleCopy {
 }
 
 interface PooledCopy {
-  /** the module URL without the query: copies of the modern and the legacy bundle don't mix */
+  /** the resolved module URL without the query: copies of the modern and the legacy bundle don't mix */
   path: string;
   copy: PdfJsModuleCopy;
   inUse: boolean;
@@ -55,17 +55,29 @@ export class PdfJsModulePool implements OnDestroy {
    */
   public acquire(path: string, forceReload: boolean, load: (url: string) => Promise<PdfJsModuleCopy>): Promise<PdfJsModuleCopy> {
     const modules = pageWideModules();
+    // The browser caches modules by their resolved URL, so "assets/viewer.mjs" and "./assets/viewer.mjs" are the same
+    // module. Comparing the paths as written made the pool load a module the browser had already evaluated - and
+    // that module never announces itself again.
+    const key = resolvedUrl(path);
     const result = modules.queue.then(async () => {
-      const free = this.copies.find((c) => c.path === path && !c.inUse);
+      const free = this.copies.find((c) => c.path === key && !c.inUse);
       if (free) {
         free.inUse = true;
         return free.copy;
       }
-      const instance = this.copies.filter((c) => c.path === path).length;
+      // The browser remembers a module URL that failed to load and fails it again without a request, so a retry
+      // needs a URL of its own: failed loads count, too.
+      const failedLoads = (modules.failedLoads ??= {});
+      const instance = this.copies.filter((c) => c.path === key).length + (failedLoads[key] ?? 0);
       const query = [instance > 0 ? `instance=${instance}` : '', forceReload ? `v=${Date.now()}` : ''].filter(Boolean).join('&');
-      const copy = await load(query ? `${path}?${query}` : path);
-      this.copies.push({ path, copy, inUse: true });
-      return copy;
+      try {
+        const copy = await load(query ? `${path}?${query}` : path);
+        this.copies.push({ path: key, copy, inUse: true });
+        return copy;
+      } catch (error) {
+        failedLoads[key] = (failedLoads[key] ?? 0) + 1;
+        throw error;
+      }
     });
     // a failed load mustn't block the viewers after it
     modules.queue = result.catch(() => undefined);
@@ -100,6 +112,57 @@ interface PageWideModules {
   copies: PooledCopy[];
   /** serializes the loads of every application on the page */
   queue: Promise<unknown>;
+  /** per resolved module URL: how many loads have failed. Optional: an older version of the library may have created this object. */
+  failedLoads?: Record<string, number>;
+}
+
+/**
+ * #3306 the pdf.js options of the viewer `PDFViewerApplication` belongs to. Every viewer has options of its own;
+ * `pdfDefaultOptions` only holds the defaults of all viewers on the page.
+ *
+ * Internal - not part of the public API.
+ */
+export function optionsOfViewer(PDFViewerApplication: IPDFViewerApplication | undefined): IPDFViewerApplicationOptions | undefined {
+  if (!PDFViewerApplication || typeof globalThis === 'undefined') {
+    return undefined;
+  }
+  return pageWideModules().copies.find(({ copy }) => copy.PDFViewerApplication === PDFViewerApplication)?.copy.PDFViewerApplicationOptions;
+}
+
+/**
+ * Removes the `#printContainer` elements no print job owns any more. pdf.js creates one per print
+ * job and removes it when the job ends, but a job that was cut short leaves it behind, and the
+ * browser would print it. Containers of running print jobs - of any viewer of any application on
+ * the page - stay, so destroying a viewer doesn't break the print job of another one.
+ * @param alsoRemove a container that has to go although its print job is still running
+ *
+ * Internal - not part of the public API.
+ */
+export function removeOrphanedPrintContainers(alsoRemove?: Element | null): void {
+  if (typeof document === 'undefined') {
+    return;
+  }
+  const inUse = new Set<Element>();
+  for (const { copy } of pageWideModules().copies) {
+    const container = (copy.PDFViewerApplication as { printService?: { printContainer?: Element | null } } | undefined)?.printService?.printContainer;
+    if (container && container !== alsoRemove) {
+      inUse.add(container);
+    }
+  }
+  document.querySelectorAll('#printContainer').forEach((container) => {
+    if (!inUse.has(container)) {
+      container.remove();
+    }
+  });
+}
+
+/** the URL the browser caches the module under */
+function resolvedUrl(path: string): string {
+  try {
+    return new URL(path, document.baseURI).href;
+  } catch {
+    return path;
+  }
 }
 
 /** #3322 like the browser's module cache, the copies are shared by every application on the page and outlive them */

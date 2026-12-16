@@ -3,6 +3,7 @@ import { RendererFactory2 } from '@angular/core';
 import { NgxExtendedPdfViewerService, FindOptions } from './ngx-extended-pdf-viewer.service';
 import { PDFNotificationService } from './pdf-notification-service';
 import { PDFPrintRange } from './options/pdf-print-range';
+import { pdfDefaultOptions } from './options/pdf-default-options';
 
 describe('NgxExtendedPdfViewerService', () => {
   let service: NgxExtendedPdfViewerService;
@@ -1131,6 +1132,104 @@ describe('NgxExtendedPdfViewerService', () => {
       delete mockApplication.pdfDocument.pagesMapper;
 
       await expect(service.deletePages(1)).rejects.toThrow('pdf.js 6.0 or newer');
+    });
+  });
+
+  describe('movePage', () => {
+    let movePage: jest.Mock;
+    let errorSpy: jest.SpyInstance;
+    const originalSetting = pdfDefaultOptions.enablePageReordering;
+
+    beforeEach(() => {
+      movePage = jest.fn();
+      (service as any).PDFViewerApplication = { movePage, pagesCount: 5 };
+      errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      pdfDefaultOptions.enablePageReordering = originalSetting;
+      errorSpy.mockRestore();
+    });
+
+    it('should refuse to move pages if page reordering is disabled', () => {
+      pdfDefaultOptions.enablePageReordering = false;
+
+      service.movePage(1, 3);
+
+      expect(movePage).not.toHaveBeenCalled();
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Page reordering is not enabled'));
+    });
+
+    it('should move the page if pdfDefaultOptions.enablePageReordering is true', () => {
+      // regression: the check used to read globalThis.pdfDefaultOptions, which is never set
+      expect((globalThis as any).pdfDefaultOptions).toBeUndefined();
+      pdfDefaultOptions.enablePageReordering = true;
+
+      service.movePage(1, 3);
+
+      expect(movePage).toHaveBeenCalledWith(1, 3);
+      expect(errorSpy).not.toHaveBeenCalled();
+    });
+
+    it('should reject page numbers outside the document', () => {
+      pdfDefaultOptions.enablePageReordering = true;
+
+      service.movePage(0, 3);
+      service.movePage(1, 6);
+
+      expect(movePage).not.toHaveBeenCalled();
+      expect(errorSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('should do nothing if source and target are the same page', () => {
+      pdfDefaultOptions.enablePageReordering = true;
+
+      service.movePage(2, 2);
+
+      expect(movePage).not.toHaveBeenCalled();
+      expect(errorSpy).not.toHaveBeenCalled();
+    });
+
+    it('should reject fractional page numbers, which would corrupt the page order', () => {
+      pdfDefaultOptions.enablePageReordering = true;
+
+      service.movePage(1.5, 3);
+      service.movePage(1, 2.5);
+
+      expect(movePage).not.toHaveBeenCalled();
+      expect(errorSpy).toHaveBeenCalledTimes(2);
+    });
+
+    // #3306 two viewers on a page: each has its own [enablePageReordering]
+    describe("follows this viewer's [enablePageReordering], not the default of all viewers", () => {
+      // the pool pairs every PDFViewerApplication with the options of its viewer
+      const viewerSetting = (enabled: boolean) => {
+        const PDFViewerApplicationOptions = { get: (name: string) => (name === 'enablePageReordering' ? enabled : undefined) };
+        (globalThis as any).ngxPdfJsModules = {
+          copies: [{ path: 'viewer.mjs', inUse: true, copy: { PDFViewerApplication: (service as any).PDFViewerApplication, PDFViewerApplicationOptions } }],
+          queue: Promise.resolve(),
+        };
+      };
+      afterEach(() => delete (globalThis as any).ngxPdfJsModules);
+
+      it('refuses when this viewer disabled it, although the default enables it', () => {
+        pdfDefaultOptions.enablePageReordering = true;
+        viewerSetting(false);
+
+        service.movePage(1, 3);
+
+        expect(movePage).not.toHaveBeenCalled();
+        expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Page reordering is not enabled'));
+      });
+
+      it('moves when this viewer enabled it, although the default disables it', () => {
+        pdfDefaultOptions.enablePageReordering = false;
+        viewerSetting(true);
+
+        service.movePage(1, 3);
+
+        expect(movePage).toHaveBeenCalledWith(1, 3);
+      });
     });
   });
 });

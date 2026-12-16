@@ -9,6 +9,7 @@ import { NgxKeyboardManagerService } from './ngx-keyboard-manager.service';
 import { PDFNotificationService } from './pdf-notification-service';
 import { PDFScriptLoaderService } from './pdf-script-loader.service';
 import { PdfCspPolicyService } from './pdf-csp-policy.service';
+import { pdfDefaultOptions } from './options/pdf-default-options';
 
 describe('NgxExtendedPdfViewerComponent', () => {
   let component: NgxExtendedPdfViewerComponent;
@@ -178,6 +179,26 @@ describe('NgxExtendedPdfViewerComponent', () => {
     expect(component.mobileFriendlyZoomScale).toBe(1.5);
     expect(component.toolbarWidth).toBe('66.66666666666667%');
     expect(component.toolbarMarginTop).toBe('8px');
+  });
+
+  // #3306 pdfDefaultOptions is shared by every viewer on the page
+  it("puts [enablePageReordering], [enableSplitMerge] and [enableMerge] into this viewer's options only", async () => {
+    const defaults = { ...pdfDefaultOptions };
+    const own = new Map<string, unknown>();
+    component['pdfScriptLoaderService'].PDFViewerApplicationOptions = { set: (name: string, value: unknown) => own.set(name, value), get: (name: string) => own.get(name) } as any;
+    component['setZoom'] = jest.fn();
+    fixture.componentRef.setInput('enablePageReordering', !defaults.enablePageReordering);
+    fixture.componentRef.setInput('enableSplitMerge', !defaults.enableSplitMerge);
+    fixture.componentRef.setInput('enableMerge', !defaults.enableMerge);
+
+    await component['overrideDefaultSettings']();
+
+    expect(own.get('enablePageReordering')).toBe(!defaults.enablePageReordering);
+    expect(own.get('enableSplitMerge')).toBe(!defaults.enableSplitMerge);
+    expect(own.get('enableMerge')).toBe(!defaults.enableMerge);
+    expect(pdfDefaultOptions.enablePageReordering).toBe(defaults.enablePageReordering);
+    expect(pdfDefaultOptions.enableSplitMerge).toBe(defaults.enableSplitMerge);
+    expect(pdfDefaultOptions.enableMerge).toBe(defaults.enableMerge);
   });
 
   describe('ngOnDestroy', () => {
@@ -441,6 +462,17 @@ describe('NgxExtendedPdfViewerComponent', () => {
       await component.openPDF2();
 
       expect(component['pdfLoadingError']()).toBeNull();
+    });
+
+    it('clears the error when the document is closed because [src] was cleared', async () => {
+      mockPDFViewerApp.open.mockRejectedValueOnce(new Error('Missing PDF file.'));
+      await component.openPDF2();
+      expect(component['pdfLoadingError']()).not.toBeNull();
+
+      await component['closeDocument'](mockPDFViewerApp);
+
+      expect(component['pdfLoadingError']()).toBeNull();
+      expect(mockPDFViewerApp.close).toHaveBeenCalled();
     });
   });
 
@@ -1746,5 +1778,12 @@ describe('isIOS', () => {
       configurable: true,
     });
     expect(isIOS()).toBe(false);
+  });
+});
+
+describe('services every viewer needs a copy of (#3306)', () => {
+  it('provides the keyboard manager per viewer, so [ignoreKeyboard], [ignoreKeys] and [acceptKeys] stay with their viewer', () => {
+    const providers: unknown[] = (NgxExtendedPdfViewerComponent as any).__annotations__?.[0]?.providers ?? [];
+    expect(providers).toContain(NgxKeyboardManagerService);
   });
 });

@@ -1,4 +1,5 @@
 import { IPDFViewerApplication } from './options/pdf-viewer-application';
+import { visiblePageCount } from './visible-page-count';
 
 /**
  * #3315 Tells screen readers which page the user has navigated to ("Page 5 of 53"), opt-in via
@@ -166,7 +167,8 @@ export class PageChangeAnnouncer {
     }
     const pdfViewer = this.app.pdfViewer;
     const pageNumber = pdfViewer?.currentPageNumber;
-    const pagesCount = this.app.pagesCount;
+    // the pages the user sees, which differ from the file after deleting or copying pages in the sidebar
+    const pagesCount = visiblePageCount(this.app);
     if (!pageNumber || !pagesCount) {
       return;
     }

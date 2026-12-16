@@ -72,6 +72,15 @@ describe('PageChangeAnnouncer', () => {
     expect(announce).toHaveBeenCalledWith('Page 2 of 53');
   });
 
+  it('announces the number of pages the user sees after deleting pages in the sidebar', async () => {
+    // the file has 53 pages, but the user has deleted two of them
+    app.pdfDocument = { pagesMapper: { pagesNumber: 51 } };
+    host.querySelector('#viewerContainer')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }));
+    changePage(2);
+    await settle();
+    expect(announce).toHaveBeenCalledWith('Page 2 of 51');
+  });
+
   it('announces a key typed outside the viewer (after a click on a page, the focus is on <body>)', async () => {
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'n', bubbles: true }));
     changePage(2);

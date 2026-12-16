@@ -165,7 +165,15 @@ export class PDFThumbnailViewer {
     set pagesRotation(rotation: any);
     get pagesRotation(): any;
     _pagesRotation: any;
-    swapThumbnails(prevIndex: any, newIndex: any): void;
+    /**
+     * Moves a page as dragging its thumbnail does (see #onStopDragging), so
+     * PDFViewerApplication.movePage() and the sidebar edit the same PagesMapper.
+     * @param {number} fromPageNumber - 1-based, as the user sees the pages.
+     * @param {number} toPageNumber - 1-based position after the move.
+     * @returns {boolean} false if the thumbnails haven't been created yet: then
+     *   the caller edits the PagesMapper itself.
+     */
+    movePage(fromPageNumber: number, toPageNumber: number): boolean;
     cleanup(): void;
     _thumbnails: any[] | undefined;
     _pageLabels: any[] | null | undefined;

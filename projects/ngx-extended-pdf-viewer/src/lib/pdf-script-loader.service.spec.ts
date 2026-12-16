@@ -3,7 +3,7 @@ import { CSP_NONCE } from '@angular/core';
 import { PDFScriptLoaderService } from './pdf-script-loader.service';
 import { PdfCspPolicyService } from './pdf-csp-policy.service';
 import { getVersionSuffix, pdfDefaultOptions } from './options/pdf-default-options';
-import { PdfJsModulePool } from './pdfjs-module-pool.service';
+import { PdfJsModulePool, removeOrphanedPrintContainers } from './pdfjs-module-pool.service';
 
 describe('PDFScriptLoaderService', () => {
   let service: PDFScriptLoaderService;
@@ -539,6 +539,65 @@ describe('PDFScriptLoaderService', () => {
       expect(order).toEqual(['start /assets/viewer.mjs', 'end /assets/viewer.mjs', 'start /assets/viewer.mjs?instance=1']);
     });
 
+    // the browser caches modules by their resolved URL, so both spellings are the same module
+    it('treats equivalent paths of the same module as one module', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const load = fakeLoad();
+      const first = await pool.acquire('assets/viewer.mjs', false, load);
+      await pool.acquire('./assets/viewer.mjs', false, load);
+
+      expect(load.mock.calls.map(([url]) => url)).toEqual(['assets/viewer.mjs', './assets/viewer.mjs?instance=1']);
+
+      pool.release(first);
+      expect(await pool.acquire('./assets/viewer.mjs', false, load)).toBe(first);
+      expect(load).toHaveBeenCalledTimes(2);
+    });
+
+    it("doesn't block the viewers after a failed load", async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const failed = pool.acquire('/assets/viewer.mjs', false, async () => {
+        throw new Error('network error');
+      });
+      await expect(failed).rejects.toThrow('network error');
+
+      const load = fakeLoad();
+      await pool.acquire('/assets/viewer-es5.mjs', false, load);
+      expect(load).toHaveBeenCalledWith('/assets/viewer-es5.mjs');
+    });
+
+    // the browser fails a module URL that has failed before without asking the server again
+    it('retries a failed load with a URL of its own', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const urls: string[] = [];
+      const failOnce = jest.fn(async (url: string) => {
+        urls.push(url);
+        if (urls.length === 1) {
+          throw new Error('network error');
+        }
+        return fakeLoad()(url);
+      });
+      await expect(pool.acquire('/assets/viewer.mjs', false, failOnce)).rejects.toThrow('network error');
+      await pool.acquire('/assets/viewer.mjs', false, failOnce);
+      await pool.acquire('/assets/viewer.mjs', false, failOnce);
+
+      expect(urls).toEqual(['/assets/viewer.mjs', '/assets/viewer.mjs?instance=1', '/assets/viewer.mjs?instance=2']);
+    });
+
+    it('copes with the page-wide state of an older version of the library, which has no failure count', async () => {
+      (globalThis as any).ngxPdfJsModules = { copies: [], queue: Promise.resolve() };
+      const pool = TestBed.inject(PdfJsModulePool);
+      const load = jest.fn(async (url: string) => {
+        if (load.mock.calls.length === 1) {
+          throw new Error('network error');
+        }
+        return fakeLoad()(url);
+      });
+      await expect(pool.acquire('/assets/viewer.mjs', false, load)).rejects.toThrow();
+      await pool.acquire('/assets/viewer.mjs', false, load);
+
+      expect(load.mock.calls.map(([url]) => url)).toEqual(['/assets/viewer.mjs', '/assets/viewer.mjs?instance=1']);
+    });
+
     it("doesn't reserve a copy for a viewer that was destroyed during the capability probe", async () => {
       const pool = TestBed.inject(PdfJsModulePool);
       let finishProbe!: (needsES5: boolean) => void;
@@ -553,6 +612,90 @@ describe('PDFScriptLoaderService', () => {
       expect(load).not.toHaveBeenCalled();
       expect(service.PDFViewerApplication).toBeUndefined();
       expect(pool['copies'].some((c: any) => c.inUse)).toBe(false);
+    });
+  });
+
+  describe('removeOrphanedPrintContainers', () => {
+    const printContainer = () => {
+      const container = document.createElement('div');
+      container.id = 'printContainer';
+      document.body.append(container);
+      return container;
+    };
+    const copyPrinting = (container: Element | null) =>
+      ({ PDFViewerApplication: { printService: container ? { printContainer: container } : null } as any, PDFViewerApplicationOptions: {} as any, webViewerLoad: jest.fn() });
+
+    afterEach(() => document.querySelectorAll('#printContainer').forEach((e) => e.remove()));
+
+    it("keeps the print container of another viewer's running print job, and removes leftovers", async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const running = printContainer();
+      const leftover = printContainer();
+      await pool.acquire('/assets/viewer.mjs', false, async () => copyPrinting(running));
+      await pool.acquire('/assets/viewer.mjs', false, async () => copyPrinting(null));
+
+      removeOrphanedPrintContainers();
+
+      expect(running.isConnected).toBe(true);
+      expect(leftover.isConnected).toBe(false);
+    });
+
+    it('removes the print container of the viewer that is destroyed', async () => {
+      const pool = TestBed.inject(PdfJsModulePool);
+      const own = printContainer();
+      const others = printContainer();
+      await pool.acquire('/assets/viewer.mjs', false, async () => copyPrinting(own));
+      await pool.acquire('/assets/viewer.mjs', false, async () => copyPrinting(others));
+
+      removeOrphanedPrintContainers(own);
+
+      expect(own.isConnected).toBe(false);
+      expect(others.isConnected).toBe(true);
+    });
+  });
+
+  // every viewer after this one waits for the load, so loadViewer() must never stay pending
+  describe('loadViewer', () => {
+    const lastScript = () => Array.from(document.querySelectorAll('.ngx-extended-pdf-viewer-script')).pop() as HTMLScriptElement;
+
+    afterEach(() => jest.useRealTimers());
+
+    it('resolves with what the module announces', async () => {
+      const loading = (service as any).loadViewer('/assets/viewer.mjs');
+      const PDFViewerApplication = {};
+      document.dispatchEvent(new CustomEvent('ngxViewerFileHasBeenLoaded', { detail: { PDFViewerApplication, PDFViewerApplicationOptions: {}, webViewerLoad: jest.fn() } }));
+
+      expect((await loading).PDFViewerApplication).toBe(PDFViewerApplication);
+    });
+
+    it('rejects when the script cannot be loaded, and removes it', async () => {
+      const loading = (service as any).loadViewer('/assets/viewer.mjs');
+      const script = lastScript();
+      script.dispatchEvent(new Event('error'));
+
+      await expect(loading).rejects.toThrow("couldn't load /assets/viewer.mjs");
+      expect(script.isConnected).toBe(false);
+    });
+
+    it('rejects when the script has been loaded but the module never announces itself', async () => {
+      jest.useFakeTimers();
+      const loading = (service as any).loadViewer('/assets/viewer.mjs');
+      const rejected = expect(loading).rejects.toThrow("hasn't initialized");
+      lastScript().dispatchEvent(new Event('load'));
+      jest.advanceTimersByTime(PDFScriptLoaderService.ANNOUNCE_GRACE_MS);
+
+      await rejected;
+    });
+
+    it("doesn't take the announcement of a later load for its own after it has failed", async () => {
+      const loading = (service as any).loadViewer('/assets/viewer.mjs');
+      lastScript().dispatchEvent(new Event('error'));
+      await expect(loading).rejects.toThrow();
+
+      const next = (service as any).loadViewer('/assets/viewer-es5.mjs');
+      const PDFViewerApplication = {};
+      document.dispatchEvent(new CustomEvent('ngxViewerFileHasBeenLoaded', { detail: { PDFViewerApplication, PDFViewerApplicationOptions: {}, webViewerLoad: jest.fn() } }));
+      expect((await next).PDFViewerApplication).toBe(PDFViewerApplication);
     });
   });
 

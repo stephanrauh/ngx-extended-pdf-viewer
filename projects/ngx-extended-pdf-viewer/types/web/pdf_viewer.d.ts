@@ -304,7 +304,6 @@ export class PDFViewer {
     get printingAllowed(): boolean;
     get pagesCount(): number;
     getPageView(index: any): any;
-    swapPages(oldIndex: any, newIndex: any): void;
     getCachedPageViews(): Set<any>;
     /**
      * @type {boolean} - True if all {PDFPageView} objects are initialized.

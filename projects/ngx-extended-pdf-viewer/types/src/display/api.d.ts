@@ -1116,13 +1116,11 @@ export class PDFDocumentProxy {
      *   `{ data }` entries and returns a PDF with one page per entry, or `null`.
      *   Each page must place its appearance in
      *   `[0, 0, data.width, data.height]`, with dimensions in points.
-     * @param {Array<number>} [pageOrder] - 1-based page numbers in the order
-     *   the pages are written to the saved document (#2943).
      * @returns {Promise<Uint8Array<ArrayBuffer>>} A promise that is
      *   resolved with a {Uint8Array<ArrayBuffer>} containing the
      *   full data of the saved document.
      */
-    saveDocument(printToPDF?: (arg0: Array<object>) => Promise<Uint8Array | null>, pageOrder?: Array<number>): Promise<Uint8Array<ArrayBuffer>>;
+    saveDocument(printToPDF?: (arg0: Array<object>) => Promise<Uint8Array | null>): Promise<Uint8Array<ArrayBuffer>>;
     /**
      * @typedef {object} PageInfo
      * @property {null|Uint8Array} [document]

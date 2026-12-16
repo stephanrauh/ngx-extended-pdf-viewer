@@ -655,3 +655,8 @@ ngx-labelled-page-change-announcement = Page { $pageLabel } ({ $pageNumber } of 
 pdfjs-editor-signature-editor2 =
     .aria-description = Signature editor: { $description }
     .aria-label = Signature editor
+# Additional translations for ngx-extended-pdf-viewer from the si bleeding edge branch
+pdfjs-views-manager-status-warning-cut-label = කැපීමට නොහැකි විය. පිටුව නැවුම් කර උත්සාහ කරන්න.
+pdfjs-views-manager-status-warning-copy-label = පිටපත් නොවිණි. පිටුව නැවුම් කර උත්සාහ කරන්න.
+pdfjs-views-manager-status-warning-delete-label = මැකීමට නොහැකි විය. පිටුව නැවුම් කර උත්සාහ කරන්න.
+pdfjs-views-manager-status-warning-save-label = සුරැකීමට නොහැකි විය. පිටුව නැවුම් කර උත්සාහ කරන්න.

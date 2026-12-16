@@ -1212,7 +1212,6 @@ export interface IPDFViewerApplication {
   onError: (error: Error) => void;
   page: number;
   pagesCount: number;
-  pageOrder: Array<number>; // #2943
   passwordPrompt: PasswordPrompt;
   pdfDocument: PDFDocumentProxy;
   pdfLinkService: any /* PDFLinkService;*/;
@@ -1241,7 +1240,8 @@ export interface IPDFViewerApplication {
   printPdf(): void;
   ngxKeyboardManager: any;
   cspPolicyService: any;
-  movePage(prevPageIndex: number, newPageIndex: number): void;
+  /** #2943 moves a page as dragging its thumbnail in the sidebar does. Both page numbers are 1-based, as the user sees the pages. */
+  movePage(fromPageNumber: number, toPageNumber: number): void;
   /** The file name pdf.js uses when the user downloads the document. */
   readonly _docFilename: string;
   /**

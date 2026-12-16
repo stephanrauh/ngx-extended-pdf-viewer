@@ -2,10 +2,13 @@ import { effect, Injectable, Renderer2, RendererFactory2, signal } from '@angula
 import { AnnotationEditorParamsType, AnnotationMode, EditorAnnotation, HighlightEditorAnnotation, StampEditorAnnotation } from './options/editor-annotations';
 import { listPdfLayers, PdfLayer } from './options/optional_content_config';
 import { PdfPageInfo, PdfPageMapping, PdfPageSelection } from './options/pdf-page-info';
+import { pdfDefaultOptions } from './options/pdf-default-options';
 import { PDFPrintRange } from './options/pdf-print-range';
 import { IPDFViewerApplication, PDFDocumentProxy, PDFFindParameters, PDFPageProxy, TextItem, TextMarkedContent } from './options/pdf-viewer-application';
 import { ZoomType } from './options/zoom-type';
+import { visiblePageCount } from './visible-page-count';
 import { PDFNotificationService } from './pdf-notification-service';
+import { optionsOfViewer } from './pdfjs-module-pool.service';
 import { getViewerElementById } from './viewer-root';
 
 export interface FindOptions {
@@ -1306,11 +1309,8 @@ export class NgxExtendedPdfViewerService {
   }
 
   public getPageCount(): number {
-    if (!this.PDFViewerApplication) {
-      return 0;
-    }
     // The pages shown, which differ from the file's page count after the user has deleted or copied pages in the sidebar.
-    return this.PDFViewerApplication.pdfDocument?.pagesMapper?.pagesNumber || (this.PDFViewerApplication.pagesCount ?? 0);
+    return visiblePageCount(this.PDFViewerApplication);
   }
 
   public movePage(fromIndex: number, toIndex: number): void {
@@ -1319,16 +1319,18 @@ export class NgxExtendedPdfViewerService {
       return;
     }
 
-    // Check if page reordering is enabled
-    const enablePageReordering = (globalThis as any).pdfDefaultOptions?.enablePageReordering;
-    if (!enablePageReordering) {
-      console.error('Page reordering is not enabled. Set pdfDefaultOptions.enablePageReordering = true');
+    // Check if page reordering is enabled in this viewer. #3306 each viewer's [enablePageReordering] is in its own
+    // pdf.js options; pdfDefaultOptions only holds the default of all viewers.
+    const enabled = optionsOfViewer(this.PDFViewerApplication)?.get('enablePageReordering') ?? pdfDefaultOptions.enablePageReordering;
+    if (!enabled) {
+      console.error('Page reordering is not enabled. Set [enablePageReordering]="true" or pdfDefaultOptions.enablePageReordering = true');
       return;
     }
 
     // Validate indices (1-based)
     const pageCount = this.getPageCount();
-    if (fromIndex < 1 || fromIndex > pageCount || toIndex < 1 || toIndex > pageCount) {
+    // A fractional page number would corrupt the page order.
+    if (!Number.isInteger(fromIndex) || !Number.isInteger(toIndex) || fromIndex < 1 || fromIndex > pageCount || toIndex < 1 || toIndex > pageCount) {
       console.error(`Invalid page indices. fromIndex: ${fromIndex}, toIndex: ${toIndex}, pageCount: ${pageCount}`);
       return;
     }
