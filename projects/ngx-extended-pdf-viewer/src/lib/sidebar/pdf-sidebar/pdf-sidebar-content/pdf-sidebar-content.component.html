@@ -1,7 +1,9 @@
 <!-- #2984 modified by ngx-extended-pdf-viewer -->
 <!-- PDF.js v5.6.205 uses #viewsManagerContent as the scrollable container -->
 <div id="viewsManagerContent" tabindex="-1">
-  <div id="thumbnailsView" (keydown)="onKeyDown($event)"></div>
+  <!-- tabindex="-1" as in pdf.js's viewer.html: pdf.js focuses the thumbnail view when the user selects pages
+       with a rectangle, so the keyboard shortcuts (Delete, copy, cut) act on the selection -->
+  <div id="thumbnailsView" tabindex="-1" (keydown)="onKeyDown($event)"></div>
   <!-- #3113 modified by ngx-extended-pdf-viewer - Add treeView class for proper outline/layers tree styling -->
   <div id="outlinesView" class="treeView hidden"></div>
   <div id="attachmentsView" class="hidden"></div>

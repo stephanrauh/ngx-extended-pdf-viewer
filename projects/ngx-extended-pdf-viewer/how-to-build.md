@@ -40,6 +40,7 @@ Put all of them in the same parent folder. pdf.js needs to be built first, follo
 1. `cd ..`
 1. `git clone https://github.com/stephanrauh/pdf.js.git mypdf.js`
 1. `cd mypdf.js`
+1. `git checkout 6.5` (the stable branch; the default branch is `bleeding-edge`. The branch you check out decides which bundle the build updates: `bleeding-edge` updates the `bleeding-edge` folder, every other branch the `assets` folder)
 1. `npm install -g gulp-cli`
 1. `npm install` (some versions of pdf.js require the `--force` flag)
 1. `gulp generic` (not necessary - but it gives you faster feedback if there's a compile error)
@@ -54,7 +55,7 @@ Put all of them in the same parent folder. pdf.js needs to be built first, follo
 
 It's time for some background information.
 
-I maintain two different versions of pdf.js. There's the git branch I call stable, and there's the git branch called "bleeding edge". The stable branch has a numeric name. At the time of writing, that's 5.3. Usually, the stable branch is based on the latest release of pdf.js. Of course, sometime my private life is more demanding - when that happens, the stable branch lags several versions behind pdf.js. Recently, they've started to publish new versions every 4-6 weeks, making it even harder to catch up.
+I maintain two different versions of pdf.js. There's the git branch I call stable, and there's the git branch called "bleeding edge". The stable branch has a numeric name. At the time of writing, that's 6.5. Usually, the stable branch is based on the latest release of pdf.js. Of course, sometime my private life is more demanding - when that happens, the stable branch lags several versions behind pdf.js. Recently, they've started to publish new versions every 4-6 weeks, making it even harder to catch up.
 
 The branch I call "bleeding edge" is based on the latest developer commits of pdf.js. Generally speaking, pdf.js has an extraordinary high quality, so it's unlikely you run into trouble using this version. There's a "but": when the Mozilla team modifies some source code I've also modified, I always have a hard time merging the two branches and adding the improvements from both sides. So I can't guarantee the "bleeding edge" branch to work. It does, 95% of the time, but don't take my word for it. I'd like to encourage you to use it in development (but never in production!) because this way you can help me spot errors early.
 
@@ -62,7 +63,7 @@ Compiling the "bleeding edge" branch of pdf.js is easy:
 
 1. `cd mypdf.js`
 1. `git checkout bleeding-edge`
-1. `cd ../ngx-extended-pdf-viewer``
+1. `cd ../ngx-extended-pdf-viewer`
 1. `npm run run:all:old`
 
 ## Wait, what? Why's there an "old" in npm run run:all:old?

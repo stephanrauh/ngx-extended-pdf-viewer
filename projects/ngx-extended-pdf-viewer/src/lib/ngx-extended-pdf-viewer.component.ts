@@ -719,6 +719,9 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
 
   public hasSignature!: boolean;
 
+  /** #2943 counts the signature scans: only the latest one may report its result */
+  private signatureScan = 0;
+
   public base64Src: InputSignal<string | null | undefined> = input();
 
   // @ts-ignore TS6133 - Used for side effects only
@@ -2894,6 +2897,17 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
     PDFViewerApplication.eventBus.on('sourcechanged', this.reportSourceChanges.bind(this), opts);
     PDFViewerApplication.eventBus.on('afterprint', this.afterPrintListener, opts);
     PDFViewerApplication.eventBus.on('beforeprint', this.beforePrintListener, opts);
+    // #2943 deleting, moving or copying pages can move a signature to a page the scan has already checked
+    PDFViewerApplication.eventBus.on(
+      'pagesedited',
+      () => {
+        const pdf = PDFViewerApplication.pdfDocument;
+        if (pdf) {
+          this.scrollSignatureWarningIntoView(pdf, false);
+        }
+      },
+      opts,
+    );
 
     PDFViewerApplication.eventBus.on(
       'annotation-editor-event',
@@ -3847,6 +3861,9 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
   private async closeDocument(PDFViewerApplication: IPDFViewerApplication) {
     // #3241 without a document, there's nothing the error card could refer to
     this.pdfLoadingError.set(null);
+    // #2943 nor the signature warning: a scan still running belongs to the closed document
+    this.signatureScan++;
+    this.hasSignature = false;
     if (this.pageViewMode() === 'book') {
       const PDFViewerApplication: IPDFViewerApplication = this.pdfScriptLoaderService.PDFViewerApplication;
       PDFViewerApplication?.pdfViewer?.destroyBookMode();
@@ -3990,18 +4007,37 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
     return false;
   }
 
-  public async scrollSignatureWarningIntoView(pdf: PDFDocumentProxy): Promise<void> {
+  /**
+   * Shows the signature warning if a page has a visible signature field.
+   * @param scrollIntoView scrolls the viewer down a bit, so the warning doesn't hide the top of the first page
+   */
+  public async scrollSignatureWarningIntoView(pdf: PDFDocumentProxy, scrollIntoView = true): Promise<void> {
     /** This method has been inspired by https://medium.com/factory-mind/angular-pdf-forms-fa72b15c3fbd. Thanks, Jonny Fox! */
+    // #2943 A later scan - of another document, or after the user has edited the pages - replaces this one.
+    // Without this, a slower, older scan could overwrite the result of a newer one.
+    const scan = ++this.signatureScan;
+    const isLatest = () => scan === this.signatureScan;
     let found = false;
 
-    for (let i = 1; i <= pdf?.numPages; i++) {
-      // track the current page
-      const page = await pdf.getPage(i);
+    // #2943 getPage() counts the pages the user sees, which differ from numPages after deleting pages in the sidebar
+    const pagesShown = pdf?.pagesMapper?.pagesNumber ?? pdf?.numPages ?? 0;
+    try {
+      for (let i = 1; i <= pagesShown && isLatest(); i++) {
+        // track the current page
+        const page = await pdf.getPage(i);
 
-      if (await this.pageHasVisibleSignature(page)) {
-        found = true;
-        break; // stop looping through the pages as soon as we find a signature
+        if (await this.pageHasVisibleSignature(page)) {
+          found = true;
+          break; // stop looping through the pages as soon as we find a signature
+        }
       }
+    } catch (error) {
+      if (isLatest()) {
+        console.error("ngx-extended-pdf-viewer couldn't check the document for signatures", error);
+      }
+    }
+    if (!isLatest()) {
+      return; // the pages changed or another document was opened: the newer scan reports
     }
     // #3257 modified by ngx-extended-pdf-viewer
     // PDF.js dispatches `documentloaded` outside Angular, and the caller's
@@ -4015,7 +4051,7 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
       this.cdr.markForCheck();
     });
     // #3257 end of modification by ngx-extended-pdf-viewer
-    if (this.hasSignature) {
+    if (this.hasSignature && scrollIntoView) {
       queueMicrotask(
         this.asyncWithCD(() => {
           // Defer scrolling to ensure it happens after any other UI updates

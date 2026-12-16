@@ -163,11 +163,11 @@ Regarding security: I'm not perfect - it's always a best-effort approach without
 
 ### Version 32
 
-Version 32 updates to pdf.js 6.5 in both bundles and lets you show several PDF viewers on the same page. It's the last version to support Angular 19.
+Version 32 updates the stable bundle to pdf.js 6.5 and lets you show several PDF viewers on the same page. It's the last version to support Angular 19.
 
 **New for end users:**
 
-- **pdf.js 6.5**: form scripts handle radio buttons and checkboxes correctly, multiline text fields no longer wrap text unnecessarily, encrypted PDF files with encrypted streams or metadata open correctly, and JPEG 2000 images decode faster.
+- **pdf.js 6.5** (since 32.1.0, the bleeding-edge bundle runs a developer preview of pdf.js 7.0): form scripts handle radio buttons and checkboxes correctly, multiline text fields no longer wrap text unnecessarily, encrypted PDF files with encrypted streams or metadata open correctly, and JPEG 2000 images decode faster.
 - **Smoother pinch zoom** ([#3069](https://github.com/stephanrauh/ngx-extended-pdf-viewer/issues/3069)): the page follows the fingers without drifting, jumping or flashing, also in iOS Safari, and trackpad pinch zoom in Safari no longer zooms twice.
 - **Accessibility** ([#3304](https://github.com/stephanrauh/ngx-extended-pdf-viewer/issues/3304), [#3310](https://github.com/stephanrauh/ngx-extended-pdf-viewer/issues/3310)): screen readers announce the find result once and read the names of the dialogs, toggle buttons are visible in Windows high-contrast mode, book mode turns pages without animation when the operating system asks for reduced motion, and outline entries are big enough to tap.
 - **Dialogs and editor toolbars follow the viewer's theme** instead of the operating system's dark mode, so they no longer show light text on a light background.

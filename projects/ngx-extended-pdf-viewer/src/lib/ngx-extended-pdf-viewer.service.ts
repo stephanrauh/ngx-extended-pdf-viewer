@@ -653,9 +653,11 @@ export class NgxExtendedPdfViewerService {
     // screen DPI / PDF DPI
     const dpiRatio = 96 / 72;
     const result: Array<Object> = [];
-    for (let i = 1; i <= pdf?.numPages; i++) {
+    // #2943 the pages the user sees: getPage() counts them, and they differ from numPages after deleting pages in the sidebar
+    const pageCount = visiblePageCount(this.PDFViewerApplication) || (pdf?.numPages ?? 0);
+    for (let i = 1; i <= pageCount; i++) {
       // track the current page
-      const currentPage /* : PDFPageProxy */ = await pdf.getPage(i);
+      const currentPage /* : PDFPageProxy */ = await pdf!.getPage(i);
       const annotations = await currentPage.getAnnotations();
 
       annotations

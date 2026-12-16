@@ -201,6 +201,133 @@ describe('NgxExtendedPdfViewerComponent', () => {
     expect(pdfDefaultOptions.enableMerge).toBe(defaults.enableMerge);
   });
 
+  // #2943 getPage() counts the pages the user sees; numPages counts the pages of the file
+  describe('scrollSignatureWarningIntoView after deleting pages', () => {
+    const documentWith = (numPages: number, pagesMapper: { pagesNumber: number }) => {
+      const requested: number[] = [];
+      const pdf = {
+        numPages,
+        pagesMapper,
+        getPage: jest.fn(async (n: number) => {
+          requested.push(n);
+          if (n > pagesMapper.pagesNumber) {
+            throw new Error('Invalid page request.');
+          }
+          return { getAnnotations: async () => [] };
+        }),
+      };
+      return { pdf, requested };
+    };
+
+    it('scans only the pages the user sees', async () => {
+      const { pdf, requested } = documentWith(10, { pagesNumber: 8 });
+
+      await component.scrollSignatureWarningIntoView(pdf as any);
+
+      expect(requested).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+      expect(component.hasSignature).toBe(false);
+    });
+
+    it('stops quietly when the user deletes pages during the scan', async () => {
+      const pagesMapper = { pagesNumber: 10 };
+      const { pdf, requested } = documentWith(10, pagesMapper);
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      pdf.getPage.mockImplementation(async (n: number) => {
+        requested.push(n);
+        if (n === 3) {
+          // the user deletes pages; pdf.js reports it, and the component starts a new scan
+          pagesMapper.pagesNumber = 2;
+          void component.scrollSignatureWarningIntoView(documentWith(2, { pagesNumber: 2 }).pdf as any, false);
+          throw new Error('Invalid page request.');
+        }
+        return { getAnnotations: async () => [] };
+      });
+
+      await expect(component.scrollSignatureWarningIntoView(pdf as any)).resolves.toBeUndefined();
+      expect(requested).toEqual([1, 2, 3]);
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
+    /** pages that resolve when the test says so; `signed` pages carry a visible signature field */
+    const controlledDocument = (pages: Array<'signed' | 'plain'>) => {
+      const gates: Array<() => void> = [];
+      const pdf = {
+        numPages: pages.length,
+        pagesMapper: { pagesNumber: pages.length },
+        getPage: jest.fn(
+          (n: number) =>
+            new Promise((resolve, reject) => {
+              gates.push(() => {
+                if (n > pages.length) {
+                  reject(new Error('Invalid page request.'));
+                  return;
+                }
+                const signature = { fieldType: 'Sig', rect: [0, 0, 100, 50], hidden: false };
+                resolve({ getAnnotations: async () => (pages[n - 1] === 'signed' ? [signature] : []) });
+              });
+            }),
+        ),
+      };
+      const nextPage = async () => {
+        while (gates.length === 0) {
+          await Promise.resolve();
+        }
+        gates.shift()!();
+        // let the scan look at the page's annotations
+        for (let i = 0; i < 5; i++) {
+          await Promise.resolve();
+        }
+      };
+      return { pdf, pages, nextPage };
+    };
+
+    it('finds a signature that moved to a page the scan had already checked', async () => {
+      // page 2 is signed; while the scan looks at page 1, the user deletes page 1
+      const document = controlledDocument(['plain', 'signed', 'plain']);
+      const firstScan = component.scrollSignatureWarningIntoView(document.pdf as any);
+      await document.nextPage(); // page 1: no signature
+      document.pages.shift(); // the signed page is page 1 now...
+      document.pdf.pagesMapper.pagesNumber = 2;
+      const secondScan = component.scrollSignatureWarningIntoView(document.pdf as any, false); // ...and pdf.js reports the edit
+      await document.nextPage(); // the first scan's page 2: no signature any more
+      await document.nextPage(); // the second scan's page 1: the signature
+      await Promise.all([firstScan, secondScan]);
+
+      expect(component.hasSignature).toBe(true);
+    });
+
+    it("doesn't let a slower scan of the previous document overwrite the result for the current one", async () => {
+      const previous = controlledDocument(['plain', 'plain']);
+      const current = controlledDocument(['signed']);
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const previousScan = component.scrollSignatureWarningIntoView(previous.pdf as any);
+      const currentScan = component.scrollSignatureWarningIntoView(current.pdf as any);
+      await current.nextPage();
+      await currentScan;
+      expect(component.hasSignature).toBe(true);
+
+      previous.pdf.pagesMapper.pagesNumber = 0; // the previous document is gone: its page requests fail
+      previous.pages.length = 0;
+      await previous.nextPage();
+      await previousScan;
+
+      expect(component.hasSignature).toBe(true);
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
+    it('reports an error of the current scan instead of hiding it', async () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const pdf = { numPages: 1, pagesMapper: { pagesNumber: 1 }, getPage: async () => ({ getAnnotations: async () => Promise.reject(new Error('broken annotation')) }) };
+
+      await component.scrollSignatureWarningIntoView(pdf as any);
+
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining("couldn't check the document for signatures"), expect.any(Error));
+      errorSpy.mockRestore();
+    });
+  });
+
   describe('ngOnDestroy', () => {
     // ngOnDestroy runs the pdf.js teardown as a fire-and-forget async function
     // (Angular does not await ngOnDestroy), so the observable effects land a

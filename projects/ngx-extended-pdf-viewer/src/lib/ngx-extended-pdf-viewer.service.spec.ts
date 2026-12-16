@@ -1029,6 +1029,24 @@ describe('NgxExtendedPdfViewerService', () => {
       expect(valueOf(fields, 'name')).toBeUndefined();
       expect(fields.find((f) => f.fieldAnnotation.fieldName === 'name').fieldAnnotation.fieldValue).toBe('from the file');
     });
+
+    // #2943 after deleting a page in the sidebar, getPage() rejects the page numbers beyond the pages the user sees
+    it('should read only the pages the user sees after pages have been deleted', async () => {
+      const pdfDocument = (service as any).PDFViewerApplication.pdfDocument;
+      pdfDocument.numPages = 10;
+      pdfDocument.pagesMapper = { pagesNumber: 9 };
+      pdfDocument.getPage.mockImplementation(async (n: number) => {
+        if (n > 9) {
+          throw new Error('Invalid page request.');
+        }
+        return { getAnnotations: async () => widgets.slice(0, 1), getViewport: () => ({ transform: [1, 0, 0, 1, 0, 0] }) };
+      });
+
+      const fields = await service.getFormData();
+
+      expect(fields).toHaveLength(9);
+      expect(pdfDocument.getPage).toHaveBeenCalledTimes(9);
+    });
   });
 
   describe('deletePages', () => {

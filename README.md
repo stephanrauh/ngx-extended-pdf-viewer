@@ -25,7 +25,7 @@ There's a showcase at <a href="https://pdfviewer.net">https://pdfviewer.net</a>.
 
 ## What's new in 32
 
-Version 32 ships **pdf.js 6.5** in both the stable and the bleeding-edge bundle: form scripts handle radio buttons and checkboxes correctly, encrypted PDF files with encrypted streams or metadata open correctly, and JPEG 2000 images decode faster.
+Version 32 ships **pdf.js 6.5** in the stable bundle. Since 32.1.0, the bleeding-edge bundle runs a developer preview of pdf.js 7.0. In pdf.js 6.5, form scripts handle radio buttons and checkboxes correctly, encrypted PDF files with encrypted streams or metadata open correctly, and JPEG 2000 images decode faster.
 
 ### New features
 

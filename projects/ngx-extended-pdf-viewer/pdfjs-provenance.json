@@ -4,7 +4,7 @@
   "channels": {
     "bleedingEdge": {
       "bundle": "bleeding-edge",
-      "pdfjsBuildVersion": "7.0.1572",
+      "pdfjsBuildVersion": "7.0.1585",
       "upstream": {
         "project": "mozilla/pdf.js",
         "repository": "https://github.com/mozilla/pdf.js",
@@ -16,8 +16,8 @@
       "fork": {
         "repository": "https://github.com/stephanrauh/pdf.js",
         "branch": "bleeding-edge",
-        "commit": "ce2925c6ec7d7667d4bb8e0070dd542119b78784",
-        "committedAt": "2026-12-16T20:51:39+01:00"
+        "commit": "c14004b30398c6c3b939c8c7b75334019227ed47",
+        "committedAt": "2026-12-16T21:18:15+01:00"
       },
       "securityFixes": [
         {
