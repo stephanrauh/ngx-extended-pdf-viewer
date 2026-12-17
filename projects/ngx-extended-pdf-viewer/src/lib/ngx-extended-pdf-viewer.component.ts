@@ -1540,6 +1540,9 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
     this.toolbarWidth = (100 / factor).toString() + '%';
     this.toolbarMarginTop = (factor - 1) * 16 + 'px';
 
+    if (typeof window === 'undefined') {
+      return; // server-side rendering: there's no layout to recalculate
+    }
     // Defer position recalculation until after Angular has rendered the
     // new scale transform on the toolbar. Without this, getBoundingClientRect()
     // returns the OLD toolbar height because the DOM hasn't updated yet.

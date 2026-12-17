@@ -267,7 +267,8 @@ export class PdfShyButtonComponent implements OnInit, AfterViewInit, AfterConten
         // Use addTrustedHTML to properly handle Trusted Types
         this.pdfCspPolicyService.addTrustedHTML(temp, imageHtmlValue);
         const image = temp.children[0];
-        if (!el.innerHTML.includes(image.innerHTML)) {
+        // During server-side rendering, addTrustedHTML() doesn't create the image.
+        if (image && !el.innerHTML.includes(image.innerHTML)) {
           // if using SSR, the HTML code may already be there
           this.renderer.appendChild(el, image);
         }
