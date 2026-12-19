@@ -81,7 +81,6 @@ export class Catalog {
     pageDictCache: RefMap;
     pageIndexCache: RefMap;
     pageKidsCountCache: RefMap;
-    standardFontDataCache: Map<any, any>;
     systemFontCache: Map<any, any>;
     pdfManager: any;
     xref: any;

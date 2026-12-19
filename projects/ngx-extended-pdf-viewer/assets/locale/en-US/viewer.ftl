@@ -342,8 +342,9 @@ pdfjs-editor-eraser-editor =
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
-pdfjs-editor-signature-editor1 =
+pdfjs-editor-signature-editor2 =
     .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor
 
 pdfjs-editor-stamp-editor =
     .aria-label = Image editor
@@ -920,7 +921,3 @@ pdfjs-thumbs-button =
 pdfjs-thumbs-button-label = Thumbnails
 ngx-page-change-announcement = Page { $pageNumber } of { $pagesCount }
 ngx-labelled-page-change-announcement = Page { $pageLabel } ({ $pageNumber } of { $pagesCount })
-# Additional translations for ngx-extended-pdf-viewer from the en-us bleeding edge branch
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor

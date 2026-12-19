@@ -4,7 +4,7 @@
  */
 export class Jbig2Stream extends DecodeStream {
     static stripFileHeader(bytes: any): any;
-    constructor(stream: any, maybeLength: any, params: any);
+    constructor(stream: any, maybeLength: any, params: any, pdfManager: any);
     stream: any;
     dict: any;
     maybeLength: any;
@@ -13,5 +13,6 @@ export class Jbig2Stream extends DecodeStream {
     ensureBuffer(requested: any): void;
     decodeImage(bytes: any, length: any, _decoderOptions: any): Promise<Uint8Array<ArrayBuffer>>;
     get canAsyncDecodeImageFromBuffer(): any;
+    #private;
 }
 import { DecodeStream } from "./decode_stream.js";

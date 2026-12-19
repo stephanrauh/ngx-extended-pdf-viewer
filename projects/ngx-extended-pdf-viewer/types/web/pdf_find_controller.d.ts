@@ -30,7 +30,7 @@ export namespace FindState {
     let WRAPPED: number;
     let PENDING: number;
 }
-export function getOriginalIndex(diffs: any, pos: any, len: any): any[];
+export function getOriginalIndex(diffs: any, start: any, length: any): any[];
 export function normalize(text: any, options?: {}): any[];
 /**
  * @typedef {object} PDFFindControllerOptions

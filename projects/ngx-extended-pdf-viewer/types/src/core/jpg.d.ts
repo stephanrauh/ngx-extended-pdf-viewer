@@ -1,19 +1,7 @@
-declare const JpegError_base: any;
-export class JpegError extends JpegError_base {
-    [x: string]: any;
-    constructor(msg: any);
-}
+import { JpegError } from "./jpeg_utils.js";
 export class JpegImage {
-    static canUseImageDecoder(data: any, colorTransform?: number): {
-        width: number;
-        height: number;
-        exifStart: number;
-        exifEnd: number;
-    } | null;
     constructor(options: any);
     _colorTransform: any;
-    _decodeTransform: any;
-    _isSourcePDF: boolean | undefined;
     parse(data: any, { dnlScanLines }?: {
         dnlScanLines?: null | undefined;
     }): any;
@@ -42,17 +30,14 @@ export class JpegImage {
     get _isColorConversionNeeded(): boolean;
     _convertYccToRgb(data: any): any;
     _convertYccToRgba(data: any, out: any): any;
-    _convertYcckToRgb(data: any): any;
-    _convertYcckToRgba(data: any): any;
     _convertYcckToCmyk(data: any): any;
-    _convertCmykToRgb(data: any): any;
-    _convertCmykToRgba(data: any): any;
-    getData({ width, height, forceRGBA, forceRGB }: {
+    getData({ width, height, forceRGBA, forceRGB, cmyk, }: {
         width: any;
         height: any;
         forceRGBA?: boolean | undefined;
         forceRGB?: boolean | undefined;
-    }, ...args: any[]): any;
+        cmyk?: any;
+    }): any;
     #private;
 }
-export {};
+export { JpegError };

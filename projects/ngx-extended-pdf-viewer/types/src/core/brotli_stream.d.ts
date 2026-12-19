@@ -1,4 +1,5 @@
 export class BrotliStream extends DecodeStream {
+    static #decode: null;
     constructor(stream: any, maybeLength: any);
     stream: any;
     dict: any;

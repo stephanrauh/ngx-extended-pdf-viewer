@@ -31,6 +31,8 @@ export class HighlightEditor extends DrawingEditor {
         target: any;
     }): any;
     /** @inheritdoc */
+    static _getDrawingBox(parent: any): any;
+    /** @inheritdoc */
     static _getPointerCoords({ x, y }: {
         x: any;
         y: any;
@@ -71,8 +73,6 @@ export class HighlightEditor extends DrawingEditor {
     get toolbarPosition(): number[];
     /** @inheritdoc */
     get commentButtonPosition(): number[];
-    /** @inheritdoc */
-    fixAndSetPosition(): void;
     /** @inheritdoc */
     getRect(tx: any, ty: any): any[];
     /** @inheritdoc */

@@ -1,4 +1,4 @@
-export function decodeBrotli(data: any): Promise<Uint8Array<ArrayBuffer>>;
+export function decodeBrotli(data: any): Promise<any>;
 export class WasmLoader {
     static #modules: Map<any, any>;
     /**
@@ -9,9 +9,18 @@ export class WasmLoader {
      * @returns {Promise<Uint8Array>}
      */
     static fetch(context: object, kind: string, filename: string): Promise<Uint8Array>;
-    static #workerFetch(baseUrl: any, filename: any): Promise<Response>;
-    static #fetchAndCompile(context: any, filename: any): Promise<WebAssembly.Module>;
-    static #compile(context: any, filename: any): any;
+    static #getWorkerUrl({ options }: {
+        options: any;
+    }, kind: any, filename: any): string | null;
+    static #workerFetch(url: any): Promise<Response>;
+    static #fetchAndCompile(context: any, filename: any, url: any): Promise<WebAssembly.Module>;
+    /**
+     * Compile a Wasm module, sharing successful compilations across documents.
+     * @param {object} context - Document handler and options.
+     * @param {string} filename
+     * @returns {Promise<WebAssembly.Module>}
+     */
+    static compile(context: object, filename: string): Promise<WebAssembly.Module>;
     static #importFallback(context: any, wasmUrl: any, filename: any): Promise<any>;
     /**
      * Initialize a Wasm module or its JS fallback.

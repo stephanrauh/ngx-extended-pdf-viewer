@@ -180,7 +180,7 @@ pdfjs-digital-signature-properties-sub-signatures =
 pdfjs-print-progress-message = Preparando documento para impressão…
 # Variables:
 #   $progress (Number) - percent value
-pdfjs-print-progress-percent = { $progress } %
+pdfjs-print-progress-percent = { $progress }%
 pdfjs-print-progress-close-button = Cancelar
 pdfjs-printing-not-supported = Aviso: a impressão não é totalmente suportada neste navegador.
 pdfjs-printing-not-ready = Aviso: o PDF não está totalmente carregado para impressão.
@@ -333,6 +333,12 @@ pdfjs-editor-highlight-editor =
 # “Drawing” is a noun, the string is used on the editor for drawings.
 pdfjs-editor-ink-editor =
     .aria-label = Editor de desenho
+# Used when a signature editor is selected/hovered.
+# Variables:
+#   $description (String) - a string describing/labeling the signature.
+pdfjs-editor-signature-editor2 =
+    .aria-description = Editor de assinaturas: { $description }
+    .aria-label = Editor de assinaturas
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
@@ -853,7 +859,3 @@ pdfjs-cursor-page-flip-tool-button-label = Virar página
 pdfjs-loading-error-more-info = Mais informações
 pdfjs-loading-error-less-info = Menos informações
 pdfjs-loading-error-close = Fechar
-# Translations for ngx-extended-pdf-viewer additions only available in en-US
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor

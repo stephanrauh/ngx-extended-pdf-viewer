@@ -28,6 +28,12 @@ ngx-extended-pdf-viewer {
       pointer-events: none;
       background: rgb(0 90 255 / 0.22);
 
+      // pdf.js 6.5: keep the selection visible in forced-colors (high contrast) mode
+      @media screen and (forced-colors: active) {
+        forced-color-adjust: none;
+        background: color-mix(in srgb, Highlight 50%, transparent);
+      }
+
       // pdf.js 6.5: avoid baseline space stretching Firefox's selection clip
       svg {
         display: block;

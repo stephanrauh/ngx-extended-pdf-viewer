@@ -19,6 +19,7 @@ export class FontFaceObject {
     get bbox(): any;
     get fontMatrix(): any;
     get fallbackName(): any;
+    get generatedFontName(): any;
     get loadedName(): any;
     get mimetype(): "font/opentype" | null;
     get data(): any;
@@ -28,6 +29,7 @@ export class FontFaceObject {
     #private;
 }
 export class FontLoader {
+    static loadBinaryFontFace(fontSet: any, fontFace: any): Promise<void>;
     constructor({ ownerDocument, styleElement, }: {
         ownerDocument?: Document | undefined;
         styleElement?: null | undefined;
@@ -40,11 +42,10 @@ export class FontLoader {
     removeNativeFontFace(nativeFontFace: any): void;
     insertRule(rule: any): void;
     clear(): void;
-    loadSystemFont({ systemFontInfo: info, disableFontFace, _inspectFont, }: {
+    hasSystemFontGlyphs({ systemFontInfo: info, codePoints }: {
         systemFontInfo: any;
-        disableFontFace: any;
-        _inspectFont: any;
-    }): Promise<void>;
+        codePoints: any;
+    }): Promise<any>;
     bind(font: any): Promise<void>;
     get isFontLoadingAPISupported(): any;
     get isSyncFontLoadingSupported(): any;

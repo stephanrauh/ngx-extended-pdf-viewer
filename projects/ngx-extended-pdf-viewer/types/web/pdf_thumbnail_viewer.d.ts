@@ -28,8 +28,8 @@ export type PDFThumbnailViewerOptions = {
     l10n: L10n;
     /**
      * - The maximum supported canvas size in
-     * total pixels, i.e. width * height. Use `-1` for no limit, or `0` for
-     * CSS-only zooming. The default value is 4096 * 8192 (32 mega-pixels).
+     * total pixels, i.e. width * height. Use `-1` for no limit.
+     * The default value is 4096 * 8192 (32 mega-pixels).
      */
     maxCanvasPixels?: number | undefined;
     /**
@@ -56,7 +56,7 @@ export type PDFThumbnailViewerOptions = {
     enableNewBadge?: boolean | undefined;
     /**
      * - Enables the merge feature.
-     * The default value is `false`.
+     * The default value is `false`. (#3141 modified by ngx-extended-pdf-viewer)
      */
     enableMerge?: boolean | undefined;
     /**
@@ -99,8 +99,8 @@ export type PDFThumbnailViewerOptions = {
  * @property {PDFRenderingQueue} renderingQueue - The rendering queue object.
  * @property {L10n} l10n - The localization service.
  * @property {number} [maxCanvasPixels] - The maximum supported canvas size in
- *   total pixels, i.e. width * height. Use `-1` for no limit, or `0` for
- *   CSS-only zooming. The default value is 4096 * 8192 (32 mega-pixels).
+ *   total pixels, i.e. width * height. Use `-1` for no limit.
+ *   The default value is 4096 * 8192 (32 mega-pixels).
  * @property {number} [maxCanvasDim] - The maximum supported canvas dimension,
  *   in either width or height. Use `-1` for no limit.
  *   The default value is 32767.
@@ -112,7 +112,7 @@ export type PDFThumbnailViewerOptions = {
  * @property {boolean} [enableNewBadge] - Enables the "new" badge for the split
  *   and merge features.
  * @property {boolean} [enableMerge] - Enables the merge feature.
- *   The default value is `false`.
+ *   The default value is `false`. (#3141 modified by ngx-extended-pdf-viewer)
  * @property {boolean} [enableSplitMerge] - Enables split and merge features.
  *   The default value is `false`.
  * @property {object} [statusBar] - The status bar elements to manage the status

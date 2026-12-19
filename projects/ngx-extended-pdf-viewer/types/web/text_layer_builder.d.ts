@@ -45,7 +45,7 @@ export class TextLayerBuilder {
     static #textLayers: Map<any, any>;
     static #selectionChangeAC: null;
     static #removeGlobalSelectionListener(textLayerDiv: any): void;
-    static #enableGlobalSelectionListener(globalAbortSignal: any): void;
+    static #enableGlobalSelectionListener(): void;
     /**
      * @param {TextLayerBuilderOptions} options
      */

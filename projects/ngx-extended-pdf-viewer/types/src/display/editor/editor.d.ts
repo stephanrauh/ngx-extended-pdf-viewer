@@ -82,7 +82,7 @@ export class AnnotationEditor {
      * @param {AnnotationEditorLayer} parent
      */
     static paste(item: DataTransferItem, parent: AnnotationEditorLayer): void;
-    static #rotatePoint(x: any, y: any, angle: any): any[];
+    static _rotatePoint(x: any, y: any, angle: any): any[];
     static _round(x: any): number;
     /**
      * Deserialize the editor.
@@ -165,6 +165,14 @@ export class AnnotationEditor {
     setInForeground(): void;
     setParent(parent: any): void;
     /**
+     * @returns {boolean} Whether the editor can rotate to stay upright.
+     */
+    get _canChangeRotation(): boolean;
+    get _positionRotation(): number;
+    _positionRotationOnPage(pageRotation: any): number;
+    canFitOnPage(parent: any): boolean;
+    _setRotation(rotation: any): void;
+    /**
      * onfocus callback.
      */
     focusin(event: any): void;
@@ -234,19 +242,20 @@ export class AnnotationEditor {
      */
     translateInPage(x: number, y: number): void;
     translationDone(): void;
-    drag(tx: any, ty: any): void;
+    /**
+     * Drag the editor by a delta in screen coordinates.
+     * @param {number} tx
+     * @param {number} ty
+     */
+    drag(tx: number, ty: number): void;
     /**
      * Called when the editor is being translated.
-     * @param {number} x - in page coordinates.
-     * @param {number} y - in page coordinates.
      */
-    _onTranslating(x: number, y: number): void;
+    _onTranslating(): void;
     /**
      * Called when the editor has been translated.
-     * @param {number} x - in page coordinates.
-     * @param {number} y - in page coordinates.
      */
-    _onTranslated(x: number, y: number): void;
+    _onTranslated(): void;
     /**
      * Tell the application that something about this annotation changed.
      *
@@ -276,6 +285,7 @@ export class AnnotationEditor {
      */
     _dispatchAddedEvent(): void;
     get _hasBeenMoved(): boolean;
+    _getTranslatedRect([x1, y1, x2, y2]: [any, any, any, any]): any[];
     get _hasBeenResized(): boolean;
     /**
      * Get the translation to take into account the editor border.
@@ -292,9 +302,9 @@ export class AnnotationEditor {
     get _mustFixPosition(): boolean;
     /**
      * Fix the position of the editor in order to keep it inside its parent page.
-     * @param {number} [rotation] - the rotation of the page.
      */
-    fixAndSetPosition(rotation?: number): void;
+    fixAndSetPosition(): void;
+    setPosition(): void;
     /**
      * Convert a screen translation into a page one.
      * @param {number} x
@@ -415,7 +425,15 @@ export class AnnotationEditor {
     _onStartDragging(): void;
     _onStopDragging(): void;
     moveInDOM(): void;
-    _setParentAndPosition(parent: any, x: any, y: any): void;
+    get dragState(): {
+        x: number;
+        y: number;
+        pageIndex: number;
+        pageDimensions: any[];
+        pageTranslation: any[];
+        pageRotation: number;
+    };
+    _setParentAndPosition(parent: any, state: any, fixPosition?: boolean): void;
     /**
      * Convert the current rect into a page one.
      * @param {number} tx - x-translation in screen coordinates.

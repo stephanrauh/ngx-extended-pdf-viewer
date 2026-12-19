@@ -10,7 +10,7 @@ export class UnitToPx {
 
   private static initElements(): void {
     /* istanbul ignore next -- SSR guard, untestable in JSDOM */
-    if (!document) {
+    if (typeof document === 'undefined') {
       return;
     }
     if (!this.con || !this.el) {

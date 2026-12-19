@@ -15,6 +15,7 @@ export class OptionalContentConfig {
         preserveRB: any;
     }): void;
     get hasInitialVisibility(): boolean;
+    getPrintConfig(): OptionalContentConfig;
     getOrder(): any;
     getGroup(id: any): any;
     getHash(): string;

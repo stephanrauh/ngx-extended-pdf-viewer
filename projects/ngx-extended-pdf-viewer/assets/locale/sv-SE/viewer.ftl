@@ -129,7 +129,7 @@ pdfjs-document-properties-page-size = Pappersstorlek:
 pdfjs-document-properties-page-size-unit-inches = in
 pdfjs-document-properties-page-size-unit-millimeters = mm
 pdfjs-document-properties-page-size-orientation-portrait = porträtt
-pdfjs-document-properties-page-size-orientation-landscape = landskap
+pdfjs-document-properties-page-size-orientation-landscape = liggande
 pdfjs-document-properties-page-size-name-a-three = A3
 pdfjs-document-properties-page-size-name-a-four = A4
 pdfjs-document-properties-page-size-name-letter = Letter
@@ -333,6 +333,12 @@ pdfjs-editor-highlight-editor =
 # “Drawing” is a noun, the string is used on the editor for drawings.
 pdfjs-editor-ink-editor =
     .aria-label = Ritredigerare
+# Used when a signature editor is selected/hovered.
+# Variables:
+#   $description (String) - a string describing/labeling the signature.
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signaturredigerare: { $description }
+    .aria-label = Signaturredigerare
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
@@ -852,7 +858,3 @@ pdfjs-editor-redo-button =
 pdfjs-editor-redo-button-label = Gör om
 ngx-page-change-announcement = Sida { $pageNumber } av { $pagesCount }
 ngx-labelled-page-change-announcement = Sida { $pageLabel } ({ $pageNumber } av { $pagesCount })
-# Translations for ngx-extended-pdf-viewer additions only available in en-US
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor

@@ -68,7 +68,7 @@ declare class MeshShadingPattern extends BaseShadingPattern {
     _bounds: any;
     _bbox: any;
     _background: any;
-    _createMeshCanvas(combinedScale: any, backgroundColor: any, canvasFactory: any, transferMaps?: null): {
+    _createMeshCanvas(combinedScale: any, backgroundColor: any, owner: any): {
         canvas: any;
         offsetX: number;
         offsetY: number;

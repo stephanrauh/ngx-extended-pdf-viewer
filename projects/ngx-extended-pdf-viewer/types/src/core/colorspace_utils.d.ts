@@ -1,13 +1,14 @@
 export class ColorSpaceUtils {
-    static parse({ cs, xref, resources, pdfFunctionFactory, globalColorSpaceCache, localColorSpaceCache, asyncIfNotCached, }: {
+    static #cmykByContext: WeakMap<object, any>;
+    static parse({ cs, xref, resources, pdfFunctionFactory, globalColorSpaceCache, localColorSpaceCache, }: {
         cs: any;
         xref: any;
         resources?: null | undefined;
         pdfFunctionFactory: any;
         globalColorSpaceCache: any;
         localColorSpaceCache: any;
-        asyncIfNotCached?: boolean | undefined;
     }): any;
+    static #parseAndCacheGlobally(cs: any, csRef: any, options: any): any;
     /**
      * NOTE: This method should *only* be invoked from `this.#parse`,
      *       when parsing "sub" ColorSpaces.
@@ -17,5 +18,6 @@ export class ColorSpaceUtils {
     static get gray(): any;
     static get rgb(): any;
     static get rgba(): any;
-    static get cmyk(): any;
+    static get deviceCmyk(): any;
+    static getCmyk(xref: any): any;
 }

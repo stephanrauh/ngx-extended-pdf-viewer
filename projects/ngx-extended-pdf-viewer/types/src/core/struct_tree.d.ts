@@ -12,8 +12,8 @@ export class StructTreePage {
      * @returns {Map<number, Ref>}
      */
     collectObjects(pageRef: Ref): Map<number, Ref>;
-    parse(pageRef: any): void;
-    addNode(dict: any, map: any, level?: number): any;
+    parse(pageRef: any, resources?: null): void;
+    addNode(dict: any, map: any, level?: number, mustHavePageContent?: boolean): any;
     addTopLevelNode(dict: any, element: any): boolean;
     /**
      * Convert the tree structure into a simplified object literal that can
@@ -61,6 +61,7 @@ export class StructTreeRoot {
         pageDict: any;
         numberTree: any;
     }): void;
+    static #hasMcid(dict: any, mcid: any, streamId: any, xref: any): boolean;
     static #updateParentTag({ structTreeParent, tagDict, newTagRef, structTreeRootRef, fallbackKids, xref, cache, }: {
         structTreeParent: any;
         tagDict: any;
@@ -79,6 +80,24 @@ export class StructTreeRoot {
     dict: any;
     ref: Ref | null;
     getKidPosition(kidRef: any): any;
+    /**
+     * Map the MCIDs of a content stream to the /ActualText of the outermost
+     * structure element containing them.
+     * @param {number} structParents - The stream's /StructParents entry.
+     * @returns {Map<number, {text: string}> | null}
+     */
+    getActualTexts(structParents: number): Map<number, {
+        text: string;
+    }> | null;
+    /**
+     * Get the /ActualText of the outermost structure element containing a
+     * content item, e.g. a form XObject referenced by an OBJR.
+     * @param {number} structParent - The item's /StructParent entry.
+     * @returns {{text: string} | null}
+     */
+    getActualText(structParent: number): {
+        text: string;
+    } | null;
     getElementsForPage(pageRef: any): any;
     addAnnotationIdToPage(pageRef: any, id: any, ref: any): void;
     canUpdateStructTree({ pdfManager, newAnnotationsByPage }: {

@@ -206,6 +206,65 @@ pdfjs-password-ok-button = Tamam
 pdfjs-password-cancel-button = Ləğv et
 pdfjs-web-fonts-disabled = Web Şriftlər söndürülüb: yerləşdirilmiş PDF şriftlərini istifadə etmək mümkün deyil.
 
+## Editing
+
+pdfjs-editor-highlight-button =
+    .title = Vurğula
+pdfjs-editor-highlight-button-label = Vurğula
+pdfjs-highlight-floating-button1 =
+    .aria-label = Vurğula
+    .title = Vurğula
+pdfjs-highlight-floating-button-label = Vurğula
+pdfjs-comment-floating-button =
+    .aria-label = Şərh yaz
+    .title = Şərh yaz
+pdfjs-comment-floating-button-label = Şərh əlavə et
+pdfjs-editor-comment-button =
+    .aria-label = Şərh
+    .title = Şərh
+pdfjs-editor-comment-button-label = Şərh
+pdfjs-editor-signature-button =
+    .title = İmza əlavə et
+
+## Alt-text dialog
+
+pdfjs-editor-alt-text-cancel-button = Ləğv et
+
+## Controls
+
+pdfjs-editor-add-signature-image-upload-error-description = Şəbəkə bağlantınızı yoxlayın və ya başqa təsviri yoxlayın.
+
+## Dialog buttons
+
+pdfjs-editor-add-signature-cancel-button = Ləğv et
+
+## Comment popup
+
+pdfjs-editor-delete-comment-popup-button =
+    .title = Şərhi sil
+pdfjs-show-comment-button =
+    .title = Şərhi göstər
+
+##  Edit a comment dialog
+
+# An existing comment is edited
+pdfjs-editor-edit-comment-dialog-title-when-editing = Şərhi düzəlt
+pdfjs-editor-edit-comment-dialog-cancel-button = Ləğv et
+
+## The view manager is a sidebar displaying different views:
+##  - thumbnails;
+##  - outline;
+##  - attachments;
+##  - layers.
+## The thumbnails view is used to edit the pdf: remove/insert pages, ...
+
+pdfjs-toggle-views-manager-button1-label = Səhifələri idarə et
+pdfjs-views-manager-sidebar =
+    .aria-label = Yan panel
+pdfjs-views-manager-pages-title = Səhifələr
+pdfjs-views-manager-attachments-title = Qoşmalar
+pdfjs-views-manager-pages-option-label = Səhifələr
+
 # Additional translations for ngx-extended-pdf-viewer (az)
 pdfjs-toggle-sidebar-button =
     .title = Yan Paneli Aç/Bağla
@@ -277,23 +336,6 @@ pdfjs-editor-eraser-button-label = Erase
 pdfjs-editor-stamp-button =
     .title = Add or edit images
 pdfjs-editor-stamp-button-label = Add or edit images
-pdfjs-editor-highlight-button =
-    .title = Highlight
-pdfjs-editor-highlight-button-label = Highlight
-pdfjs-highlight-floating-button1 =
-    .title = Highlight
-    .aria-label = Highlight
-pdfjs-highlight-floating-button-label = Highlight
-pdfjs-comment-floating-button =
-    .title = Comment
-    .aria-label = Comment
-pdfjs-comment-floating-button-label = Comment
-pdfjs-editor-comment-button =
-    .title = Comment
-    .aria-label = Comment
-pdfjs-editor-comment-button-label = Comment
-pdfjs-editor-signature-button =
-    .title = Add signature
 pdfjs-editor-signature-button-label = Add signature
 pdfjs-editor-highlight-editor =
     .aria-label = Highlight editor
@@ -301,8 +343,9 @@ pdfjs-editor-ink-editor =
     .aria-label = Drawing editor
 pdfjs-editor-eraser-editor =
     .aria-label = Eraser
-pdfjs-editor-signature-editor1 =
+pdfjs-editor-signature-editor2 =
     .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor
 pdfjs-editor-stamp-editor =
     .aria-label = Image editor
 pdfjs-editor-remove-ink-button =
@@ -358,7 +401,6 @@ pdfjs-editor-alt-text-add-description-label = Add a description
 pdfjs-editor-alt-text-add-description-description = Aim for 1-2 sentences that describe the subject, setting, or actions.
 pdfjs-editor-alt-text-mark-decorative-label = Mark as decorative
 pdfjs-editor-alt-text-mark-decorative-description = This is used for ornamental images, like borders or watermarks.
-pdfjs-editor-alt-text-cancel-button = Cancel
 pdfjs-editor-alt-text-save-button = Save
 pdfjs-editor-alt-text-decorative-tooltip = Marked as decorative
 pdfjs-editor-alt-text-textarea =
@@ -491,11 +533,9 @@ pdfjs-editor-add-signature-clear-button =
 pdfjs-editor-add-signature-save-checkbox = Save signature
 pdfjs-editor-add-signature-save-warning-message = You’ve reached the limit of 5 saved signatures. Remove one to save more.
 pdfjs-editor-add-signature-image-upload-error-title = Couldn’t upload image
-pdfjs-editor-add-signature-image-upload-error-description = Check your network connection or try another image.
 pdfjs-editor-add-signature-image-no-data-error-title = Can’t convert this image into a signature
 pdfjs-editor-add-signature-image-no-data-error-description = Please try uploading a different image.
 pdfjs-editor-add-signature-error-close-button = Close
-pdfjs-editor-add-signature-cancel-button = Cancel
 pdfjs-editor-add-signature-add-button = Add
 pdfjs-editor-delete-signature-button1 =
     .title = Remove saved signature
@@ -503,42 +543,28 @@ pdfjs-editor-delete-signature-button-label1 = Remove saved signature
 pdfjs-editor-add-signature-edit-button-label = Edit description
 pdfjs-editor-edit-signature-dialog-title = Edit description
 pdfjs-editor-edit-signature-update-button = Update
-pdfjs-show-comment-button =
-    .title = Show comment
 pdfjs-editor-edit-comment-popup-button-label = Edit comment
 pdfjs-editor-edit-comment-popup-button =
     .title = Edit comment
 pdfjs-editor-delete-comment-popup-button-label = Remove comment
-pdfjs-editor-delete-comment-popup-button =
-    .title = Remove comment
-pdfjs-editor-edit-comment-dialog-title-when-editing = Edit comment
 pdfjs-editor-edit-comment-dialog-save-button-when-editing = Update
 pdfjs-editor-edit-comment-dialog-title-when-adding = Add comment
 pdfjs-editor-edit-comment-dialog-save-button-when-adding = Add
 pdfjs-editor-edit-comment-dialog-text-input =
     .placeholder = Start typing…
-pdfjs-editor-edit-comment-dialog-cancel-button = Cancel
 pdfjs-editor-add-comment-button =
     .title = Add comment
-pdfjs-toggle-views-manager-button1 =
-    .title = Manage pages
 pdfjs-toggle-views-manager-notification-button =
     .title = Toggle Sidebar (document contains thumbnails/outline/attachments/layers)
-pdfjs-toggle-views-manager-button1-label = Manage pages
-pdfjs-views-manager-sidebar =
-    .aria-label = Sidebar
 pdfjs-views-manager-sidebar-resizer =
     .aria-label = Sidebar resizer
 pdfjs-views-manager-view-selector-button =
     .title = Views
 pdfjs-views-manager-view-selector-button-label = Views
-pdfjs-views-manager-pages-title = Pages
 pdfjs-views-manager-outlines-title1 = Document outline
     .title = Document outline (double-click to expand/collapse all items)
-pdfjs-views-manager-attachments-title = Attachments
 pdfjs-views-manager-layers-title1 = Layers
     .title = Layers (double-click to reset all layers to the default state)
-pdfjs-views-manager-pages-option-label = Pages
 pdfjs-views-manager-outlines-option-label = Document outline
 pdfjs-views-manager-attachments-option-label = Attachments
 pdfjs-views-manager-layers-option-label = Layers
@@ -649,6 +675,3 @@ pdfjs-cursor-page-flip-tool-button-label = Page Flip
 pdfjs-loading-error-more-info = More Information
 pdfjs-loading-error-less-info = Less Information
 pdfjs-loading-error-close = Close
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor

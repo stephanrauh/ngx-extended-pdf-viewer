@@ -426,7 +426,7 @@ pdfjs-editor-colorpicker-yellow =
 pdfjs-editor-colorpicker-green =
     .title = Зелений
 pdfjs-editor-colorpicker-blue =
-    .title = Блакитний
+    .title = Синій
 pdfjs-editor-colorpicker-pink =
     .title = Рожевий
 pdfjs-editor-colorpicker-red =
@@ -748,6 +748,9 @@ pdfjs-thumb-page-title1 =
     .title = Page { $page } of { $total }
 pdfjs-thumb-page-checkbox1 =
     .title = Select page { $page }
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor
 pdfjs-toggle-views-manager-button1 =
     .title = Manage pages
 pdfjs-toggle-views-manager-button1-label = Manage pages
@@ -813,6 +816,3 @@ pdfjs-digital-signature-properties-sub-signatures =
         [one] Sub-signature ({ $count })
        *[other] Sub-signatures ({ $count })
     }
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor

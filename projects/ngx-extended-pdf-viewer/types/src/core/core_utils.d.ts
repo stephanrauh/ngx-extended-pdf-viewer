@@ -4,13 +4,22 @@
  * @returns {Uint8Array}
  */
 export function arrayBuffersToBytes(arr: Array<ArrayBuffer>): Uint8Array;
+/** Resolve references from `changes` before falling back to the XRef. */
+export class ChangesXRefWrapper {
+    constructor(changes: any, xref: any);
+    getNewTemporaryRef(): any;
+    fetch(ref: any): any;
+    fetchIfRef(obj: any): any;
+    fetchAsync(ref: any): Promise<any>;
+    fetchIfRefAsync(obj: any): Promise<any>;
+    #private;
+}
 export function codePointIter(str: any): Generator<any, void, unknown>;
 export function collectActions(xref: any, dict: any, eventType: any): Map<any, any> | null;
 export function deepCompare(a: any, b: any): boolean;
 export function encodeToXmlString(str: any): any;
 export function escapePDFName(str: any): any;
 export function escapeString(str: any): any;
-export function fetchBinaryData(url: any): Promise<Uint8Array<ArrayBuffer>>;
 /**
  * Get the value of an inheritable property.
  *
@@ -111,6 +120,7 @@ export function recoverJsURL(str: any): {
 } | null;
 export const RESOURCES_KEYS_OPERATOR_LIST: string[];
 export const RESOURCES_KEYS_TEXT_CONTENT: string[];
+export function reverseRange(arr: any, start: any, end?: any): void;
 /**
  * Converts positive integers to (upper case) Roman numerals.
  * @param {number} number - The number that should be converted.

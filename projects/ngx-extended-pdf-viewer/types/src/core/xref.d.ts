@@ -7,9 +7,9 @@ export class XRef {
     resetNewTemporaryRef(): void;
     setStartXRef(startXRef: any): void;
     startXRefQueue: any[] | undefined;
-    parse(recoveryMode?: boolean): void;
+    parse(recoveryMode?: boolean): Promise<void>;
     trailer: any;
-    encrypt: CipherTransformFactory | undefined;
+    encrypt: import("./crypto.js").CipherTransformFactory | undefined;
     root: Dict | undefined;
     processXRefTable(parser: any): Dict;
     readXRefTable(parser: any): any;
@@ -35,5 +35,4 @@ export class XRef {
     getCatalogObj(): Dict | undefined;
     #private;
 }
-import { CipherTransformFactory } from "./crypto.js";
 import { Dict } from "./primitives.js";

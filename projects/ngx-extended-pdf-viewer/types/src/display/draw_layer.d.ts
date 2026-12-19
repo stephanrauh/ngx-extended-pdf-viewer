@@ -59,21 +59,36 @@ export type SelectionRotatorResult = {
  */
 export type SelectionRotator = (x: number, y: number, width: number, height: number) => SelectionRotatorResult;
 /**
- * Data related to the selection for a text layer.
+ * Copy of a page canvas, filtered by tiles.
  */
-export type TextLayerSelectionData = {
+export type SelectionCopy = {
+    canvas: HTMLCanvasElement;
     /**
-     *   Draw layer associated with the text layer.
+     *   Canvas area relative to the page, `null` if it's transformed.
      */
-    drawLayer: DrawLayer;
+    area: SelectionRotatorResult | null;
     /**
-     * Node (SVG path element) used to draw the selection.
+     *   Filter state of each tile in row-major order (1 if filtered, 0 otherwise),
+     *   `null` if the tiles haven't been filtered yet.
      */
-    path?: SVGPathElement | null | undefined;
+    drawn: Uint8Array | null;
+};
+export type SelectionOverlay = {
+    div: HTMLDivElement;
+    path: SVGPathElement;
     /**
-     * Node (div element) used to display the selection.
+     *   Selected rectangles relative to the page.
      */
-    selectionDiv?: HTMLDivElement | null | undefined;
+    boxes: Array<SelectionRotatorResult>;
+    filter: string;
+    /**
+     *   Filtered copies keyed by their source canvas, in stacking order.
+     */
+    copies: Map<HTMLCanvasElement, SelectionCopy> | null;
+    /**
+     *   Whether the page is visible, only then it has copies.
+     */
+    visible: boolean;
 };
 /**
  * Manage the SVGs drawn on top of the page canvas.
@@ -83,22 +98,25 @@ export type TextLayerSelectionData = {
 export class DrawLayer {
     /** @type {AbortController | null} */
     static #selectionChangeAC: AbortController | null;
-    /** @type {Set<HTMLDivElement>} */
-    static #selections: Set<HTMLDivElement>;
+    /** @type {Set<DrawLayer>} */
+    static #selections: Set<DrawLayer>;
+    /** @type {IntersectionObserver | null} */
+    static #selectionObserver: IntersectionObserver | null;
     /** @type {boolean} */
     static #isSelecting: boolean;
-    /** @type {Set<Element>} */
-    static #textLayerSet: Set<Element>;
-    /** @type {WeakMap<Element, TextLayerSelectionData>} */
-    static #textLayers: WeakMap<Element, TextLayerSelectionData>;
+    /** @type {Map<Element, DrawLayer>} */
+    static #textLayers: Map<Element, DrawLayer>;
     /**
-     * Clean up the selection for a text layer.
-     * @param {Element} textLayer
-     *   Text layer.
-     * @returns {undefined}
-     *   Nothing.
+     * @param {Map<HTMLCanvasElement, SelectionCopy> | null} copies
      */
-    static #cleanupTextLayerSelection(textLayer: Element): undefined;
+    static #releaseCopies(copies: Map<HTMLCanvasElement, SelectionCopy> | null): void;
+    /**
+     * Make copies for the visible pages only, so that selecting a whole document
+     * doesn't copy every rendered page.
+     * @param {Array<IntersectionObserverEntry>} entries
+     *   Visibility changes.
+     */
+    static #onSelectionVisibility(entries: Array<IntersectionObserverEntry>): void;
     /**
      * @returns {boolean}
      *   Whether there is a non-collapsed document selection.
@@ -118,6 +136,15 @@ export class DrawLayer {
      *   Nothing.
      */
     static #selectionChange(): undefined;
+    /**
+     * @param {HTMLCanvasElement} canvas
+     *   Page canvas.
+     * @param {DOMRect} parentRect
+     *   Bounding rectangle of its parent.
+     * @returns {SelectionRotatorResult | null}
+     *   Canvas area relative to its parent, `null` if it's transformed.
+     */
+    static #getCanvasArea(canvas: HTMLCanvasElement, parentRect: DOMRect): SelectionRotatorResult | null;
     static get _svgFactory(): any;
     static #setBox(element: any, [x, y, width, height]: [any, any, any, any]): void;
     /**
@@ -127,6 +154,12 @@ export class DrawLayer {
     constructor({ filterFactory, pageColors, pageIndex, textLayer, }: DrawLayerOptions);
     pageIndex: number;
     setParent(parent: any): void;
+    /**
+     * Sync the selection overlay with the page canvases.
+     * @param {HTMLCanvasElement | null} [updatedCanvas]
+     *   Canvas whose pixels have changed.
+     */
+    refreshSelection(updatedCanvas?: HTMLCanvasElement | null): void;
     draw(properties: any, isPathUpdatable?: boolean, hasClip?: boolean): {
         id: any;
         clipPathId: string;

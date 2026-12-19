@@ -57,6 +57,8 @@ export function renderRichText({ html, dir, className }: {
     className: any;
 }, container: any): void;
 /**
+ * Set layer dimensions using CSS scale variables. Set `--layer-zoom` to `1`
+ * for unzoomed layers.
  * @param {HTMLDivElement} div
  * @param {PageViewport} viewport
  * @param {boolean} mustFlip

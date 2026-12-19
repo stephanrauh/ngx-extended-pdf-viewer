@@ -206,6 +206,26 @@ pdfjs-password-ok-button = Tamam
 pdfjs-password-cancel-button = Ləğv et
 pdfjs-web-fonts-disabled = Web Şriftlər söndürülüb: yerləşdirilmiş PDF şriftlərini istifadə etmək mümkün deyil.
 
+## Editing
+
+pdfjs-editor-highlight-button =
+    .title = Vurğula
+pdfjs-editor-highlight-button-label = Vurğula
+pdfjs-highlight-floating-button1 =
+    .aria-label = Vurğula
+    .title = Vurğula
+pdfjs-highlight-floating-button-label = Vurğula
+pdfjs-comment-floating-button =
+    .aria-label = Şərh yaz
+    .title = Şərh yaz
+pdfjs-comment-floating-button-label = Şərh əlavə et
+pdfjs-editor-comment-button =
+    .aria-label = Şərh
+    .title = Şərh
+pdfjs-editor-comment-button-label = Şərh
+pdfjs-editor-signature-button =
+    .title = İmza əlavə et
+
 ## Alt-text dialog
 
 pdfjs-editor-alt-text-cancel-button = Ləğv et
@@ -218,9 +238,32 @@ pdfjs-editor-add-signature-image-upload-error-description = Şəbəkə bağlant�
 
 pdfjs-editor-add-signature-cancel-button = Ləğv et
 
+## Comment popup
+
+pdfjs-editor-delete-comment-popup-button =
+    .title = Şərhi sil
+pdfjs-show-comment-button =
+    .title = Şərhi göstər
+
 ##  Edit a comment dialog
 
+# An existing comment is edited
+pdfjs-editor-edit-comment-dialog-title-when-editing = Şərhi düzəlt
 pdfjs-editor-edit-comment-dialog-cancel-button = Ləğv et
+
+## The view manager is a sidebar displaying different views:
+##  - thumbnails;
+##  - outline;
+##  - attachments;
+##  - layers.
+## The thumbnails view is used to edit the pdf: remove/insert pages, ...
+
+pdfjs-toggle-views-manager-button1-label = Səhifələri idarə et
+pdfjs-views-manager-sidebar =
+    .aria-label = Yan panel
+pdfjs-views-manager-pages-title = Səhifələr
+pdfjs-views-manager-attachments-title = Qoşmalar
+pdfjs-views-manager-pages-option-label = Səhifələr
 
 # Additional translations for ngx-extended-pdf-viewer (az)
 pdfjs-toggle-sidebar-button =
@@ -293,23 +336,6 @@ pdfjs-editor-eraser-button-label = Erase
 pdfjs-editor-stamp-button =
     .title = Add or edit images
 pdfjs-editor-stamp-button-label = Add or edit images
-pdfjs-editor-highlight-button =
-    .title = Highlight
-pdfjs-editor-highlight-button-label = Highlight
-pdfjs-highlight-floating-button1 =
-    .title = Highlight
-    .aria-label = Highlight
-pdfjs-highlight-floating-button-label = Highlight
-pdfjs-comment-floating-button =
-    .title = Comment
-    .aria-label = Comment
-pdfjs-comment-floating-button-label = Comment
-pdfjs-editor-comment-button =
-    .title = Comment
-    .aria-label = Comment
-pdfjs-editor-comment-button-label = Comment
-pdfjs-editor-signature-button =
-    .title = Add signature
 pdfjs-editor-signature-button-label = Add signature
 pdfjs-editor-highlight-editor =
     .aria-label = Highlight editor
@@ -517,15 +543,10 @@ pdfjs-editor-delete-signature-button-label1 = Remove saved signature
 pdfjs-editor-add-signature-edit-button-label = Edit description
 pdfjs-editor-edit-signature-dialog-title = Edit description
 pdfjs-editor-edit-signature-update-button = Update
-pdfjs-show-comment-button =
-    .title = Show comment
 pdfjs-editor-edit-comment-popup-button-label = Edit comment
 pdfjs-editor-edit-comment-popup-button =
     .title = Edit comment
 pdfjs-editor-delete-comment-popup-button-label = Remove comment
-pdfjs-editor-delete-comment-popup-button =
-    .title = Remove comment
-pdfjs-editor-edit-comment-dialog-title-when-editing = Edit comment
 pdfjs-editor-edit-comment-dialog-save-button-when-editing = Update
 pdfjs-editor-edit-comment-dialog-title-when-adding = Add comment
 pdfjs-editor-edit-comment-dialog-save-button-when-adding = Add
@@ -533,25 +554,17 @@ pdfjs-editor-edit-comment-dialog-text-input =
     .placeholder = Start typing…
 pdfjs-editor-add-comment-button =
     .title = Add comment
-pdfjs-toggle-views-manager-button1 =
-    .title = Manage pages
 pdfjs-toggle-views-manager-notification-button =
     .title = Toggle Sidebar (document contains thumbnails/outline/attachments/layers)
-pdfjs-toggle-views-manager-button1-label = Manage pages
-pdfjs-views-manager-sidebar =
-    .aria-label = Sidebar
 pdfjs-views-manager-sidebar-resizer =
     .aria-label = Sidebar resizer
 pdfjs-views-manager-view-selector-button =
     .title = Views
 pdfjs-views-manager-view-selector-button-label = Views
-pdfjs-views-manager-pages-title = Pages
 pdfjs-views-manager-outlines-title1 = Document outline
     .title = Document outline (double-click to expand/collapse all items)
-pdfjs-views-manager-attachments-title = Attachments
 pdfjs-views-manager-layers-title1 = Layers
     .title = Layers (double-click to reset all layers to the default state)
-pdfjs-views-manager-pages-option-label = Pages
 pdfjs-views-manager-outlines-option-label = Document outline
 pdfjs-views-manager-attachments-option-label = Attachments
 pdfjs-views-manager-layers-option-label = Layers

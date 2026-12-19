@@ -1,10 +1,12 @@
 export class BaseBinaryDataFactory {
-    constructor({ cMapUrl, standardFontDataUrl, wasmUrl }: {
+    constructor({ cMapUrl, iccUrl, standardFontDataUrl, wasmUrl, }: {
         cMapUrl?: null | undefined;
+        iccUrl?: null | undefined;
         standardFontDataUrl?: null | undefined;
         wasmUrl?: null | undefined;
     });
     cMapUrl: any;
+    iccUrl: any;
     standardFontDataUrl: any;
     wasmUrl: any;
     fetch({ kind, filename }: {

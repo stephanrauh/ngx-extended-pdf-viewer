@@ -11,13 +11,11 @@ export class JpxImage extends WasmImage {
         bitsPerComponent: number;
         componentsCount: any;
     };
-    _filename: string;
-    _noWasmFilename: string;
-    decode(bytes: any, { numComponents, isIndexedColormap, smaskInData, reducePower, }?: {
+    decode(context: any, bytes: any, { numComponents, isIndexedColormap, smaskInData, reducePower, }?: {
         isIndexedColormap?: boolean | undefined;
         smaskInData?: boolean | undefined;
         reducePower?: number | undefined;
-    }): Promise<never>;
+    }): Promise<any>;
 }
 import { WasmImage } from "./wasm_image.js";
 export {};

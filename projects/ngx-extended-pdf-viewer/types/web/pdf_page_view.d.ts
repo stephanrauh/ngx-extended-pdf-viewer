@@ -56,8 +56,8 @@ export type PDFPageViewOptions = {
     imageResourcesPath?: string | undefined;
     /**
      * - The maximum supported canvas size in
-     * total pixels, i.e. width * height. Use `-1` for no limit, or `0` for
-     * CSS-only zooming. The default value is 4096 * 8192 (32 mega-pixels).
+     * total pixels, i.e. width * height. Use `-1` for no limit.
+     * The default value is 4096 * 8192 (32 mega-pixels).
      */
     maxCanvasPixels?: number | undefined;
     /**
@@ -109,12 +109,12 @@ export type PDFPageViewOptions = {
     /**
      * - Localization service.
      */
-    l10n?: import("./l10n.js").L10n | undefined;
+    l10n: L10n;
     /**
      * - The object that is used to lookup
      * the necessary layer-properties.
      */
-    layerProperties?: object | undefined;
+    layerProperties: object;
     /**
      * - Enable creation of hyperlinks from
      * text that look like URLs. The default value is `true`.
@@ -144,9 +144,7 @@ export class PDFPageView extends BasePDFPageView {
     maxCanvasPixels: any;
     maxCanvasDim: any;
     capCanvasAreaFactor: any;
-    l10n: import("./l10n.js").L10n | undefined;
-    _isStandalone: boolean | undefined;
-    _container: HTMLDivElement | undefined;
+    l10n: import("./l10n.js").L10n;
     _annotationCanvasMap: any;
     annotationLayer: AnnotationLayerBuilder | null;
     annotationEditorLayer: any;

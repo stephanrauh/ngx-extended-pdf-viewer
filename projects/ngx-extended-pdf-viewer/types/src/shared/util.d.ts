@@ -157,6 +157,7 @@ export const BaseException: any;
 export const BASELINE_FACTOR: number;
 export const BBOX_INIT: number[];
 export function bytesToString(bytes: any): string;
+export function createPromiseCapability(): any;
 /**
  * Attempts to create a valid absolute URL.
  * @param {URL|string} url - An absolute, or relative, URL.
@@ -192,7 +193,6 @@ export class FeatureTest {
     static get platform(): any;
     static get isCanvasFilterSupported(): any;
     static get isAlphaColorInputSupported(): any;
-    static get isBackdropFilterSupported(): any;
 }
 export const FONT_IDENTITY_MATRIX: number[];
 declare const FormatError_base: any;
@@ -230,6 +230,7 @@ export namespace MeshFigureType {
     let LATTICE: number;
     let PATCH: number;
 }
+export function noopFn(): void;
 export function normalizeUnicode(str: any): any;
 export namespace OPS {
     export let dependency: number;
@@ -416,7 +417,7 @@ export class Util {
     static get hexNums(): any;
     static makeHexColor(r: any, g: any, b: any): string;
     static get identity0to256Map(): any;
-    static transform(m1: any, m2: any): any[];
+    static transform(m1: any, m2: any, result: any): any;
     static multiplyByDOMMatrix(m: any, md: any): any[];
     static applyTransform(p: any, m: any, pos?: number): void;
     static applyTransformToBezier(p: any, transform: any, pos?: number): void;

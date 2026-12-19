@@ -17,6 +17,7 @@ export class FreeTextEditor extends AnnotationEditor {
     /** @inheritdoc */
     static get defaultPropertiesToUpdate(): any[][];
     static #getNodeContent(node: any): any;
+    static #serializeContent(content: any): any;
     static #deserializeContent(content: any): any;
     /** @inheritdoc */
     static deserialize(data: any, parent: any, uiManager: any): Promise<AnnotationEditor | null>;
