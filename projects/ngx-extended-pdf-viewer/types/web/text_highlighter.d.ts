@@ -35,7 +35,7 @@ export class TextHighlighter {
     textContentItemsStr: string[] | null;
     enabled: boolean;
     /**
-     * Map DOM nodes to the strings used to calculate search offsets.
+     * Store two arrays that will map DOM nodes to text they should contain.
      * The arrays should be of equal length and the array element at each index
      * should correspond to the other. e.g.
      * `items[0] = "<span>Item 0</span>" and texts[0] = "Item 0";

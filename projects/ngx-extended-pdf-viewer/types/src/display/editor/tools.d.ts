@@ -12,7 +12,7 @@ export class AnnotationEditorUIManager {
     static TRANSLATE_SMALL: number;
     static TRANSLATE_BIG: number;
     static get _keyboardManager(): any;
-    constructor(container: any, viewer: any, viewerAlert: any, altTextManager: any, commentManager: any, signatureManager: any, eventBus: any, pdfDocument: any, pageColors: any, highlightColors: any, enableHighlightFloatingButton: any, enableUpdatedAddImage: any, enableNewAltTextWhenAddingImage: any, mlManager: any, editorUndoBar: any, supportsPinchToZoom: any, keepToolbarInPage: any, useButtonRoleForUnselectedSignatures: any);
+    constructor(container: any, viewer: any, viewerAlert: any, altTextManager: any, commentManager: any, signatureManager: any, eventBus: any, pdfDocument: any, pageColors: any, highlightColors: any, enableHighlightFloatingButton: any, enableUpdatedAddImage: any, enableNewAltTextWhenAddingImage: any, mlManager: any, editorUndoBar: any, supportsPinchToZoom: any, keepToolbarInPage: any);
     _editorUndoBar: null;
     _signal: AbortSignal;
     _eventBus: any;
@@ -23,7 +23,6 @@ export class AnnotationEditorUIManager {
     isShiftKeyDown: boolean;
     _supportsPinchToZoom: boolean;
     _keepToolbarInPage: boolean;
-    _useButtonRoleForUnselectedSignatures: boolean;
     destroy(): void;
     combinedSignal(ac: any): AbortSignal;
     get mlManager(): null;
@@ -332,8 +331,8 @@ export class AnnotationEditorUIManager {
     endDragSession(): boolean;
     /**
      * Drag the set of selected editors.
-     * @param {number} tx - x-translation in screen coordinates.
-     * @param {number} ty - y-translation in screen coordinates.
+     * @param {number} tx
+     * @param {number} ty
      */
     dragSelectedEditors(tx: number, ty: number): void;
     /**

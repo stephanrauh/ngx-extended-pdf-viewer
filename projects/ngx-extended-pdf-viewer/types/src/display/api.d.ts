@@ -97,12 +97,9 @@ export type DocumentInitParameters = {
     wasmUrl?: string | undefined;
     /**
      * - Enable using the Fetch API in the
-     * worker-thread when reading built-in CMap files, ICC profiles, standard
-     * font files, and wasm files. If `true`, the `BinaryDataFactory` option is
-     * ignored.
-     * In web environments, this defaults to `true` when using the default
-     * `BinaryDataFactory`, packed CMaps, and valid fetch URLs for all four
-     * resources. It defaults to `false` in Node.js.
+     * worker-thread when reading built-in CMap files, standard font files,
+     * and wasm files. If `true`, the `BinaryDataFactory` option is ignored.
+     * The default value is `true` in web environments and `false` in Node.js.
      */
     useWorkerFetch?: boolean | undefined;
     /**
@@ -111,6 +108,19 @@ export type DocumentInitParameters = {
      * The default value is `true`.
      */
     useWasm?: boolean | undefined;
+    /**
+     * - Reject certain promises, e.g.
+     * `getOperatorList`, `getTextContent`, and `RenderTask`, when the associated
+     * PDF data cannot be successfully parsed, instead of attempting to recover
+     * whatever possible of the data. The default value is `false`.
+     */
+    stopAtErrors?: boolean | undefined;
+    /**
+     * - The maximum allowed image size in total
+     * pixels, i.e. width * height. Images above this value will not be rendered.
+     * Use -1 for no limit, which is also the default value.
+     */
+    maxImageSize?: number | undefined;
     /**
      * - Determines if we can use
      * `OffscreenCanvas` in the worker. Primarily used to improve performance of
@@ -147,12 +157,6 @@ export type DocumentInitParameters = {
      * increased memory usage. The default value is `false`.
      */
     fontExtraProperties?: boolean | undefined;
-    /**
-     * - When true, the glyphs of the
-     * text layer fonts are the outlines of their boxes. This may be useful for
-     * debugging purposes. The default value is `false`.
-     */
-    debugTextLayerFonts?: boolean | undefined;
     /**
      * - Render Xfa forms if any.
      * The default value is `false`.
@@ -205,21 +209,16 @@ export type DocumentInitParameters = {
     FilterFactory?: object | undefined;
     /**
      * - The factory that will be used when
-     * falling back to reading built-in CMap files, ICC profiles, standard font
-     * files, and wasm files in the main-thread.
+     * falling back to reading built-in CMap files, standard font files,
+     * and wasm files in the main-thread.
      * The default value is {DOMBinaryDataFactory}.
      */
     BinaryDataFactory?: object | undefined;
     /**
      * - Enables hardware acceleration for
-     * rendering. The default value is `true`.
+     * rendering. The default value is `false`.
      */
     enableHWA?: boolean | undefined;
-    /**
-     * - Enables WebGPU rendering.
-     * The default value is `true`.
-     */
-    enableWebGPU?: boolean | undefined;
     /**
      * - The pages mapper that will be used to map
      * page ids and page numbers. It's used when the page order is changed or some
@@ -248,31 +247,6 @@ export type OnProgressParameters = {
      * in the [0, 100] range. If `total` is undefined, the percentage is `NaN`.
      */
     percent: number;
-};
-export type SaveDocumentParameters = {
-    /**
-     * Firefox-only callback receiving ordered `{ data }` entries. Returns a PDF
-     * with one page per entry, or `null`. Place each appearance within
-     * `[0, 0, data.width, data.height]` in points.
-     */
-    printToPDF?: ((arg0: Array<object>) => Promise<Uint8Array | null>) | undefined;
-    /**
-     * - Draw visible annotation
-     * appearances into page content where possible. Keep links, file attachments
-     * and media annotations interactive. With `true`, also flatten widgets
-     * and remove widgets hidden for `intent`, except barcodes. Keep visible
-     * widgets without drawable appearances. Remove AcroForm if this removes all
-     * page widgets, unless SigFlags declares signatures. With `"non-forms"`, keep
-     * widgets and AcroForm. Ignored for pure XFA documents. Defaults to `false`.
-     */
-    flatten?: boolean | "non-forms" | undefined;
-    /**
-     * - Visibility to use when flattening
-     * annotations. The default value is `"print"`. Ignored unless `flatten` is
-     * enabled. Document scripts are not executed. Callers handle WillPrint
-     * before saving and DidPrint afterward for scripted print changes.
-     */
-    intent?: "display" | "print" | undefined;
 };
 /**
  * Page getViewport parameters.
@@ -308,21 +282,15 @@ export type GetViewportParameters = {
  */
 export type getTextContentParameters = {
     /**
-     * - When true, include marked-content
-     * items for sequences with an MCID and for artifacts. The default is `true`.
+     * - When true include marked
+     * content items in the items array of TextContent. The default is `false`.
      */
-    enableMarkedContent?: boolean | undefined;
+    includeMarkedContent?: boolean | undefined;
     /**
-     * - When true the text is
-     * normalized in the worker-thread. The default is `true`.
+     * - When true the text is *not*
+     * normalized in the worker-thread. The default is `false`.
      */
-    enableNormalization?: boolean | undefined;
-    /**
-     * - When true generate the fonts
-     * used by {@link TextLayer}, and fit the text items to them. Only needed
-     * for rendering a text layer. The default is `false`.
-     */
-    includeTextLayerFonts?: boolean | undefined;
+    disableNormalization?: boolean | undefined;
 };
 /**
  * Page text content.
@@ -331,7 +299,7 @@ export type TextContent = {
     /**
      * - Array of
      * {@link TextItem} and {@link TextMarkedContent} objects. TextMarkedContent
-     * items are included when enableMarkedContent is true.
+     * items are included when includeMarkedContent is true.
      */
     items: Array<TextItem | TextMarkedContent>;
     /**
@@ -357,9 +325,9 @@ export type TextItem = {
      */
     dir: string;
     /**
-     * - Six-element transformation matrix.
+     * - Transformation matrix.
      */
-    transform: Float32Array;
+    transform: Array<any>;
     /**
      * - Width in device space.
      */
@@ -377,29 +345,6 @@ export type TextItem = {
      * line-break.
      */
     hasEOL: boolean;
-    /**
-     * - Additional letter spacing, in em.
-     */
-    letterSpacing?: number | undefined;
-    /**
-     * - Additional word spacing, in em.
-     */
-    wordSpacing?: number | undefined;
-    /**
-     * - Advance of the text in the generated
-     * font, without the letter and word spacing, in em.
-     */
-    textLayerAdvance?: number | undefined;
-    /**
-     * - OpenType feature that selects the
-     * glyph for this span in the generated font.
-     */
-    textLayerLigature?: string | undefined;
-    /**
-     * - Text with fixed-width spaces for
-     * rendering with the generated font. It has the same length as `str`.
-     */
-    textLayerStr?: string | undefined;
 };
 /**
  * Page text marked content part.
@@ -436,33 +381,6 @@ export type TextStyle = {
      * - The possible font family.
      */
     fontFamily: string;
-    /**
-     * - The generated font for the text
-     * layer, when available.
-     */
-    textLayerFont?: TextLayerFont | undefined;
-};
-/**
- * A font with empty glyphs, having the advances of the PDF font, and a line
- * height of one em. For a vertical font, they're the vertical advances.
- */
-export type TextLayerFont = {
-    /**
-     * - Font family name.
-     */
-    name: string;
-    /**
-     * - TrueType font.
-     */
-    data: Uint8Array;
-    /**
-     * - Fraction of the em above the baseline.
-     */
-    ascent: number;
-    /**
-     * - Multiplier from encoded to PDF advances.
-     */
-    advanceScale: number;
 };
 /**
  * Page annotation parameters.
@@ -765,15 +683,19 @@ export const build: string;
  * @property {string} [wasmUrl] - The URL where the wasm files are located.
  *   Include the trailing slash.
  * @property {boolean} [useWorkerFetch] - Enable using the Fetch API in the
- *   worker-thread when reading built-in CMap files, ICC profiles, standard
- *   font files, and wasm files. If `true`, the `BinaryDataFactory` option is
- *   ignored.
- *   In web environments, this defaults to `true` when using the default
- *   `BinaryDataFactory`, packed CMaps, and valid fetch URLs for all four
- *   resources. It defaults to `false` in Node.js.
+ *   worker-thread when reading built-in CMap files, standard font files,
+ *   and wasm files. If `true`, the `BinaryDataFactory` option is ignored.
+ *   The default value is `true` in web environments and `false` in Node.js.
  * @property {boolean} [useWasm] - Attempt to use WebAssembly in order to
  *    improve e.g. image decoding performance.
  *    The default value is `true`.
+ * @property {boolean} [stopAtErrors] - Reject certain promises, e.g.
+ *   `getOperatorList`, `getTextContent`, and `RenderTask`, when the associated
+ *   PDF data cannot be successfully parsed, instead of attempting to recover
+ *   whatever possible of the data. The default value is `false`.
+ * @property {number} [maxImageSize] - The maximum allowed image size in total
+ *   pixels, i.e. width * height. Images above this value will not be rendered.
+ *   Use -1 for no limit, which is also the default value.
  * @property {boolean} [isOffscreenCanvasSupported] - Determines if we can use
  *   `OffscreenCanvas` in the worker. Primarily used to improve performance of
  *   image conversion/rendering.
@@ -795,9 +717,6 @@ export const build: string;
  *   parsed font data from the worker-thread. This may be useful for debugging
  *   purposes (and backwards compatibility), but note that it will lead to
  *   increased memory usage. The default value is `false`.
- * @property {boolean} [debugTextLayerFonts] - When true, the glyphs of the
- *   text layer fonts are the outlines of their boxes. This may be useful for
- *   debugging purposes. The default value is `false`.
  * @property {boolean} [enableXfa] - Render Xfa forms if any.
  *   The default value is `false`.
  * @property {HTMLDocument} [ownerDocument] - Specify an explicit document
@@ -825,13 +744,11 @@ export const build: string;
  *    create SVG filters when rendering some images on the main canvas.
  *    The default value is {DOMFilterFactory}.
  * @property {object} [BinaryDataFactory] - The factory that will be used when
- *   falling back to reading built-in CMap files, ICC profiles, standard font
- *   files, and wasm files in the main-thread.
+ *   falling back to reading built-in CMap files, standard font files,
+ *   and wasm files in the main-thread.
  *   The default value is {DOMBinaryDataFactory}.
  * @property {boolean} [enableHWA] - Enables hardware acceleration for
- *   rendering. The default value is `true`.
- * @property {boolean} [enableWebGPU] - Enables WebGPU rendering.
- *   The default value is `true`.
+ *   rendering. The default value is `false`.
  * @property {object} [pagesMapper] - The pages mapper that will be used to map
  *   page ids and page numbers. It's used when the page order is changed or some
  *   pages are removed, cloned, etc.
@@ -967,24 +884,6 @@ export class PDFDocumentLoadingTask {
      */
     getData(): Promise<Uint8Array>;
 }
-/**
- * @typedef {object} SaveDocumentParameters
- * @property {function(Array<object>): Promise<Uint8Array | null>} [printToPDF]
- *   Firefox-only callback receiving ordered `{ data }` entries. Returns a PDF
- *   with one page per entry, or `null`. Place each appearance within
- *   `[0, 0, data.width, data.height]` in points.
- * @property {boolean | "non-forms"} [flatten] - Draw visible annotation
- *   appearances into page content where possible. Keep links, file attachments
- *   and media annotations interactive. With `true`, also flatten widgets
- *   and remove widgets hidden for `intent`, except barcodes. Keep visible
- *   widgets without drawable appearances. Remove AcroForm if this removes all
- *   page widgets, unless SigFlags declares signatures. With `"non-forms"`, keep
- *   widgets and AcroForm. Ignored for pure XFA documents. Defaults to `false`.
- * @property {"display" | "print"} [intent] - Visibility to use when flattening
- *   annotations. The default value is `"print"`. Ignored unless `flatten` is
- *   enabled. Document scripts are not executed. Callers handle WillPrint
- *   before saving and DidPrint afterward for scripted print changes.
- */
 /**
  * Proxy to a `PDFDocument` in the worker thread.
  */
@@ -1212,12 +1111,16 @@ export class PDFDocumentProxy {
      */
     getData(): Promise<Uint8Array>;
     /**
-     * @param {SaveDocumentParameters} [params] - Save parameters.
+     * @param {function(Array<object>): Promise<Uint8Array | null>} [printToPDF] -
+     *   Firefox-only platform appearance renderer. It receives ordered
+     *   `{ data }` entries and returns a PDF with one page per entry, or `null`.
+     *   Each page must place its appearance in
+     *   `[0, 0, data.width, data.height]`, with dimensions in points.
      * @returns {Promise<Uint8Array<ArrayBuffer>>} A promise that is
      *   resolved with a {Uint8Array<ArrayBuffer>} containing the
      *   full data of the saved document.
      */
-    saveDocument(params?: SaveDocumentParameters): Promise<Uint8Array<ArrayBuffer>>;
+    saveDocument(printToPDF?: (arg0: Array<object>) => Promise<Uint8Array | null>): Promise<Uint8Array<ArrayBuffer>>;
     /**
      * @typedef {object} PageInfo
      * @property {null|Uint8Array} [document]
@@ -1253,18 +1156,8 @@ export class PDFDocumentProxy {
      *  extracted pages sharing the same source page, or -1 if it isn't extracted.
      *  This routes editor annotations when the viewer contains multiple copies
      *  of a source page.
-     * @param {object} [options]
-     * @param {function(Array<object>): Promise<Uint8Array | null>}
-     *   [options.printToPDF] - Generates appearances for edited annotations in
-     *   the extracted pages.
-     * @param {boolean | "non-forms"} [options.flatten] - Flatten extracted
-     *   annotations; see {@link SaveDocumentParameters}. The default value is
-     *   `false`.
-     * @param {"display" | "print"} [options.intent] - Visibility to use when
-     *   flattening; see {@link SaveDocumentParameters}. The default value is
-     *   `"print"`.
-     * @returns {Promise<Uint8Array|null>} The extracted PDF bytes, or `null`
-     *   if extraction fails.
+     * @returns {Promise<Uint8Array>} A promise that is resolved with a
+     *   {Uint8Array} containing the full data of the saved document.
      */
     extractPages(pageInfos: Array<{
         document?: Uint8Array<ArrayBufferLike> | null | undefined;
@@ -1306,11 +1199,7 @@ export class PDFDocumentProxy {
          * same entry.
          */
         insertAfter?: number | undefined;
-    }>, copyLevels?: Int32Array, options?: {
-        printToPDF?: ((arg0: Array<object>) => Promise<Uint8Array | null>) | undefined;
-        flatten?: boolean | "non-forms" | undefined;
-        intent?: "display" | "print" | undefined;
-    }): Promise<Uint8Array | null>;
+    }>, copyLevels?: Int32Array): Promise<Uint8Array>;
     /**
      * @returns {Promise<{ length: number }>} A promise that is resolved when the
      *   document's data is loaded. It is resolved with an {Object} that contains
@@ -1399,20 +1288,17 @@ export class PDFDocumentProxy {
 /**
  * Page getTextContent parameters.
  * @typedef {object} getTextContentParameters
- * @property {boolean} [enableMarkedContent] - When true, include marked-content
- *   items for sequences with an MCID and for artifacts. The default is `true`.
- * @property {boolean} [enableNormalization] - When true the text is
- *   normalized in the worker-thread. The default is `true`.
- * @property {boolean} [includeTextLayerFonts] - When true generate the fonts
- *   used by {@link TextLayer}, and fit the text items to them. Only needed
- *   for rendering a text layer. The default is `false`.
+ * @property {boolean} [includeMarkedContent] - When true include marked
+ *   content items in the items array of TextContent. The default is `false`.
+ * @property {boolean} [disableNormalization] - When true the text is *not*
+ *   normalized in the worker-thread. The default is `false`.
  */
 /**
  * Page text content.
  * @typedef {object} TextContent
  * @property {Array<TextItem | TextMarkedContent>} items - Array of
  *   {@link TextItem} and {@link TextMarkedContent} objects. TextMarkedContent
- *   items are included when enableMarkedContent is true.
+ *   items are included when includeMarkedContent is true.
  * @property {Record<string, TextStyle>} styles - {@link TextStyle} objects,
  *   indexed by font name.
  * @property {string | null} lang - The document /Lang attribute.
@@ -1422,20 +1308,12 @@ export class PDFDocumentProxy {
  * @typedef {object} TextItem
  * @property {string} str - Text content.
  * @property {string} dir - Text direction: 'ttb', 'ltr' or 'rtl'.
- * @property {Float32Array} transform - Six-element transformation matrix.
+ * @property {Array<any>} transform - Transformation matrix.
  * @property {number} width - Width in device space.
  * @property {number} height - Height in device space.
  * @property {string} fontName - Font name used by PDF.js for converted font.
  * @property {boolean} hasEOL - Indicating if the text content is followed by a
  *   line-break.
- * @property {number} [letterSpacing] - Additional letter spacing, in em.
- * @property {number} [wordSpacing] - Additional word spacing, in em.
- * @property {number} [textLayerAdvance] - Advance of the text in the generated
- *   font, without the letter and word spacing, in em.
- * @property {string} [textLayerLigature] - OpenType feature that selects the
- *   glyph for this span in the generated font.
- * @property {string} [textLayerStr] - Text with fixed-width spaces for
- *   rendering with the generated font. It has the same length as `str`.
  */
 /**
  * Page text marked content part.
@@ -1452,17 +1330,6 @@ export class PDFDocumentProxy {
  * @property {number} descent - Font descent.
  * @property {boolean} vertical - Whether or not the text is in vertical mode.
  * @property {string} fontFamily - The possible font family.
- * @property {TextLayerFont} [textLayerFont] - The generated font for the text
- *   layer, when available.
- */
-/**
- * A font with empty glyphs, having the advances of the PDF font, and a line
- * height of one em. For a vertical font, they're the vertical advances.
- * @typedef {object} TextLayerFont
- * @property {string} name - Font family name.
- * @property {Uint8Array} data - TrueType font.
- * @property {number} ascent - Fraction of the em above the baseline.
- * @property {number} advanceScale - Multiplier from encoded to PDF advances.
  */
 /**
  * Page annotation parameters.
@@ -1657,11 +1524,6 @@ export class PDFPageProxy {
      */
     get filterFactory(): object;
     /**
-     * @type {DocumentInitParameters} A subset of the current
-     *   {DocumentInitParameters}, which are needed in the viewer.
-     */
-    get loadingParams(): DocumentInitParameters;
-    /**
      * @type {boolean} True if only XFA form.
      */
     get isPureXfa(): boolean;
@@ -1692,7 +1554,7 @@ export class PDFPageProxy {
      * @param {getTextContentParameters} params - getTextContent parameters.
      * @returns {ReadableStream} Stream for reading text content chunks.
      */
-    streamTextContent({ enableMarkedContent, enableNormalization, includeTextLayerFonts, }?: getTextContentParameters): ReadableStream;
+    streamTextContent({ includeMarkedContent, disableNormalization, }?: getTextContentParameters): ReadableStream;
     /**
      * NOTE: All occurrences of whitespace will be replaced by
      * standard spaces (0x20).

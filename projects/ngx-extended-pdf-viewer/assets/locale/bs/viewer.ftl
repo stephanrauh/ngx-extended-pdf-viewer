@@ -599,9 +599,6 @@ pdfjs-editor-comment-button =
 pdfjs-editor-comment-button-label = Comment
 pdfjs-editor-eraser-editor =
     .aria-label = Eraser
-pdfjs-editor-signature-editor2 =
-    .aria-description = Signature editor: { $description }
-    .aria-label = Signature editor
 pdfjs-editor-comments-sidebar-title =
     { $count ->
         [one] Comment
@@ -771,3 +768,6 @@ pdfjs-cursor-page-flip-tool-button-label = Page Flip
 pdfjs-loading-error-more-info = More Information
 pdfjs-loading-error-less-info = Less Information
 pdfjs-loading-error-close = Close
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor

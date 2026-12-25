@@ -339,12 +339,6 @@ pdfjs-editor-ink-editor =
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
-pdfjs-editor-signature-editor2 =
-    .aria-description = Редактор подписи: { $description }
-    .aria-label = Редактор подписи
-# Used when a signature editor is selected/hovered.
-# Variables:
-#   $description (String) - a string describing/labeling the signature.
 pdfjs-editor-signature-editor1 =
     .aria-description = Редактор подписи: { $description }
 pdfjs-editor-stamp-editor =
@@ -391,7 +385,7 @@ pdfjs-editor-add-saved-signature-button =
 # .default-content is used as a placeholder in an empty text editor.
 pdfjs-free-text2 =
     .aria-label = Текстовый редактор
-    .default-content = Начните ввод…
+    .default-content = Начните ввод...
 # Used to show how many comments are present in the pdf file.
 # Variables:
 #   $count (Number) - the number of comments.
@@ -873,3 +867,6 @@ pdfjs-cursor-page-flip-tool-button-label = Page Flip
 pdfjs-loading-error-more-info = More Information
 pdfjs-loading-error-less-info = Less Information
 pdfjs-loading-error-close = Close
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor

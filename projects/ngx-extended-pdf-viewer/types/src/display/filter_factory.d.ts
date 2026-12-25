@@ -21,11 +21,11 @@ export class BaseFilterFactory {
      * @param {object} [pageColors]
      * @param {string} [pageColors.background]
      * @param {string} [pageColors.foreground]
-     * @returns {string}
+     * @returns {Record<string, string> | null}
      */
-    getSelectionFilter(pageColors?: {
+    createSelectionStyle(pageColors?: {
         background?: string | undefined;
         foreground?: string | undefined;
-    }): string;
+    }): Record<string, string> | null;
     destroy(keepHCM?: boolean): void;
 }

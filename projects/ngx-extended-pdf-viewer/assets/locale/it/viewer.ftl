@@ -336,12 +336,6 @@ pdfjs-editor-ink-editor =
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
-pdfjs-editor-signature-editor2 =
-    .aria-description = Editor firme: { $description }
-    .aria-label = Editor firme
-# Used when a signature editor is selected/hovered.
-# Variables:
-#   $description (String) - a string describing/labeling the signature.
 pdfjs-editor-signature-editor1 =
     .aria-description = Editor firme: { $description }
 pdfjs-editor-stamp-editor =
@@ -858,3 +852,7 @@ pdfjs-editor-redo-button =
 pdfjs-editor-redo-button-label = Ripeti
 ngx-page-change-announcement = Pagina { $pageNumber } di { $pagesCount }
 ngx-labelled-page-change-announcement = Pagina { $pageLabel } ({ $pageNumber } di { $pagesCount })
+# Translations for ngx-extended-pdf-viewer additions only available in en-US
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor

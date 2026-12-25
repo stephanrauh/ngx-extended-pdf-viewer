@@ -342,12 +342,6 @@ pdfjs-editor-ink-editor =
 # Used when a signature editor is selected/hovered.
 # Variables:
 #   $description (String) - a string describing/labeling the signature.
-pdfjs-editor-signature-editor2 =
-    .aria-description = Editor podpisu: { $description }
-    .aria-label = Editor podpisu
-# Used when a signature editor is selected/hovered.
-# Variables:
-#   $description (String) - a string describing/labeling the signature.
 pdfjs-editor-signature-editor1 =
     .aria-description = Editor podpisu: { $description }
 pdfjs-editor-stamp-editor =
@@ -394,7 +388,7 @@ pdfjs-editor-add-saved-signature-button =
 # .default-content is used as a placeholder in an empty text editor.
 pdfjs-free-text2 =
     .aria-label = Textový editor
-    .default-content = Začněte psát…
+    .default-content = Začněte psát...
 # Used to show how many comments are present in the pdf file.
 # Variables:
 #   $count (Number) - the number of comments.
@@ -886,3 +880,7 @@ pdfjs-editor-redo-button =
 pdfjs-editor-redo-button-label = Znovu
 ngx-page-change-announcement = Strana { $pageNumber } z { $pagesCount }
 ngx-labelled-page-change-announcement = Strana { $pageLabel } ({ $pageNumber } z { $pagesCount })
+# Translations for ngx-extended-pdf-viewer additions only available in en-US
+pdfjs-editor-signature-editor2 =
+    .aria-description = Signature editor: { $description }
+    .aria-label = Signature editor

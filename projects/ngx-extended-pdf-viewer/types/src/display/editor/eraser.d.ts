@@ -10,6 +10,8 @@ export class EraserEditor extends AnnotationEditor {
     static get defaultPropertiesToUpdate(): number[][];
     constructor(params: any);
     defaultL10nId: string;
+    /** Ensures EraserEditor spans the entire AnnotationEditorLayer */
+    fixAndSetPosition(): void;
     /**
      * @inheritdoc
      * The eraser spans the whole page and must never be selected or dragged:

@@ -20,7 +20,6 @@ export class FontInfo {
     get bbox(): any;
     get fontMatrix(): any;
     get fallbackName(): any;
-    get generatedFontName(): any;
     get loadedName(): any;
     get data(): Uint8Array<any> | undefined;
     clearData(): void;

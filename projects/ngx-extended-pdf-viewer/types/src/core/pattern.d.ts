@@ -1,27 +1,26 @@
 export function clearPatternCaches(): void;
-export class FunctionBasedShading extends BaseShading {
-    static MAX_STEP_COUNT: number;
-    constructor(dict: any, cs: any, fn: any);
-    bbox: any;
-    background: any;
-    domain: any;
-    matrix: any;
-    bounds: number[];
-    cs: any;
-    fn: any;
-    getSamplingGrid(transform: any): number[];
-    getIR([stepsX, stepsY]: [any, any]): any[];
-}
 export function getTilingPatternIR(operatorList: any, dict: any, color: any, needsIsolation?: boolean): any[];
 export class Pattern {
-    static parseShading(shading: any, xref: any, res: any, pdfFunctionFactory: any, globalColorSpaceCache: any, localColorSpaceCache: any): Promise<FunctionBasedShading | RadialAxialShading | MeshShading | DummyShading>;
+    static parseShading(shading: any, xref: any, res: any, pdfFunctionFactory: any, globalColorSpaceCache: any, localColorSpaceCache: any): FunctionBasedShading | RadialAxialShading | MeshShading | DummyShading;
 }
-declare class BaseShading {
-    static SMALL_NUMBER: number;
-    getIR(): void;
+declare class FunctionBasedShading extends BaseShading {
+    static MAX_STEP_COUNT: number;
+    constructor(dict: any, xref: any, resources: any, pdfFunctionFactory: any, globalColorSpaceCache: any, localColorSpaceCache: any);
+    bbox: any;
+    background: any;
+    bounds: number[];
+    coords: Float32Array<ArrayBuffer>;
+    colors: Uint8ClampedArray<ArrayBuffer>;
+    figures: {
+        type: number;
+        coords: Uint32Array<ArrayBuffer>;
+        colors: Uint32Array<ArrayBuffer>;
+        verticesPerRow: number;
+    }[];
+    getIR(): any[];
 }
 declare class RadialAxialShading extends BaseShading {
-    constructor(dict: any, cs: any, fn: any);
+    constructor(dict: any, xref: any, resources: any, pdfFunctionFactory: any, globalColorSpaceCache: any, localColorSpaceCache: any);
     shadingType: any;
     coordsArr: any;
     bbox: any;
@@ -32,7 +31,7 @@ declare class MeshShading extends BaseShading {
     static MIN_SPLIT_PATCH_CHUNKS_AMOUNT: number;
     static MAX_SPLIT_PATCH_CHUNKS_AMOUNT: number;
     static TRIANGLE_DENSITY: number;
-    constructor(stream: any, cs: any, fn: any);
+    constructor(stream: any, xref: any, resources: any, pdfFunctionFactory: any, globalColorSpaceCache: any, localColorSpaceCache: any);
     shadingType: any;
     bbox: any;
     background: any;
@@ -50,5 +49,9 @@ declare class MeshShading extends BaseShading {
 }
 declare class DummyShading extends BaseShading {
     getIR(): string[];
+}
+declare class BaseShading {
+    static SMALL_NUMBER: number;
+    getIR(): void;
 }
 export {};

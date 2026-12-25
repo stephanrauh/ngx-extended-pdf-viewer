@@ -46,8 +46,7 @@ export type PDFViewerOptions = {
     renderingQueue?: PDFRenderingQueue | undefined;
     /**
      * - Removes the border shadow around
-     * the pages. The default value is `false`. (#194 modified by
-     * ngx-extended-pdf-viewer)
+     * the pages. The default value is `false`.
      */
     removePageBorders?: boolean | undefined;
     /**
@@ -87,8 +86,8 @@ export type PDFViewerOptions = {
     enablePrintAutoRotate?: boolean | undefined;
     /**
      * - The maximum supported canvas size in
-     * total pixels, i.e. width * height. Use `-1` for no limit.
-     * The default value is 4096 * 8192 (32 mega-pixels).
+     * total pixels, i.e. width * height. Use `-1` for no limit, or `0` for
+     * CSS-only zooming. The default value is 4096 * 8192 (32 mega-pixels).
      */
     maxCanvasPixels?: number | undefined;
     /**
@@ -155,6 +154,11 @@ export type PDFViewerOptions = {
      * text that look like URLs. The default value is `true`.
      */
     enableAutoLinking?: boolean | undefined;
+    /**
+     * - Minimum duration to wait
+     * before updating the canvas. The default value is `500`.
+     */
+    minDurationToUpdateCanvas?: number | undefined;
 };
 export namespace PagesCountLimit {
     let FORCE_SCROLL_MODE_PAGE: number;
@@ -175,8 +179,7 @@ export namespace PagesCountLimit {
  *   component.
  * @property {PDFRenderingQueue} [renderingQueue] - The rendering queue object.
  * @property {boolean} [removePageBorders] - Removes the border shadow around
- *   the pages. The default value is `false`. (#194 modified by
- *   ngx-extended-pdf-viewer)
+ *   the pages. The default value is `false`.
  * @property {number} [textLayerMode] - Controls if the text layer used for
  *   selection and searching is created. The constants from {TextLayerMode}
  *   should be used. The default value is `TextLayerMode.ENABLE`.
@@ -195,8 +198,8 @@ export namespace PagesCountLimit {
  * @property {boolean} [enablePrintAutoRotate] - Enables automatic rotation of
  *   landscape pages upon printing. The default is `false`.
  * @property {number} [maxCanvasPixels] - The maximum supported canvas size in
- *   total pixels, i.e. width * height. Use `-1` for no limit.
- *   The default value is 4096 * 8192 (32 mega-pixels).
+ *   total pixels, i.e. width * height. Use `-1` for no limit, or `0` for
+ *   CSS-only zooming. The default value is 4096 * 8192 (32 mega-pixels).
  * @property {number} [maxCanvasDim] - The maximum supported canvas dimension,
  *   in either width or height. Use `-1` for no limit.
  *   The default value is 32767.
@@ -228,6 +231,8 @@ export namespace PagesCountLimit {
  *   The default value is `true`.
  * @property {boolean} [enableAutoLinking] - Enable creation of hyperlinks from
  *   text that look like URLs. The default value is `true`.
+ * @property {number} [minDurationToUpdateCanvas] - Minimum duration to wait
+ *   before updating the canvas. The default value is `500`.
  */
 export class PDFPageViewBuffer {
     constructor(size: any);
@@ -281,8 +286,8 @@ export class PDFViewer {
     pageColors: object | null;
     _enableFlipByDrag: boolean;
     _showPageCorners: boolean;
+    defaultRenderingQueue: boolean;
     renderingQueue: PDFRenderingQueue | undefined;
-    defaultRenderingQueue: boolean | undefined;
     scroll: {
         right: boolean;
         down: boolean;

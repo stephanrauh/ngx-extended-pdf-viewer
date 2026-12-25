@@ -15,14 +15,4 @@ export class ColorConverters {
     static RGB_CMYK([r, g, b]: [any, any, any]): (string | number)[];
 }
 export const DateFormats: string[];
-/**
- * Map the values to indices in exportValues, each value matching at most one
- * entry since export values may be duplicated: the preferred indices (e.g. the
- * current selection) come first, then the first matching entries.
- * @param {Array<string>} exportValues
- * @param {string|Array<string>|null} values
- * @param {Array<number>} [preferred]
- * @returns {Array<number>}
- */
-export function getOptionIndices(exportValues: Array<string>, values: string | Array<string> | null, preferred?: Array<number>): Array<number>;
 export const TimeFormats: string[];

@@ -33,15 +33,6 @@ export class InkDrawOutline extends Outline {
             transform: string;
         };
     };
-    /** @inheritdoc */
-    setRotation(rotation: any): {
-        root: {
-            viewBox: any;
-        };
-        path: {
-            "transform-origin": string;
-        };
-    };
     get viewBox(): any;
     get defaultProperties(): {
         root: {
@@ -64,27 +55,32 @@ export class InkDrawOutline extends Outline {
         };
         path: {
             "transform-origin": string;
+            transform: string | null;
+            d: any;
         };
     };
-    getPathTranslatedSVGProperties([newX, newY]: [any, any], [width, height]: [any, any]): {
+    getPathTranslatedSVGProperties([newX, newY]: [any, any], parentDimensions: any): {
         root: {
             viewBox: any;
         };
         path: {
+            d: any;
             "transform-origin": string;
         };
     };
     get defaultSVGProperties(): {
-        rootClass: {
-            draw: boolean;
-        };
-        bbox: any;
         root: {
             viewBox: any;
         };
-        path: {
-            "transform-origin": string;
+        rootClass: {
+            draw: boolean;
         };
+        path: {
+            d: any;
+            "transform-origin": string;
+            transform: string | null;
+        };
+        bbox: any;
     };
     #private;
 }

@@ -6,10 +6,10 @@
  *
  * This function is called directly from JavaScript.
  * @param {number} transformer
- * @param {Uint8Array | number[]} src
+ * @param {Uint8Array} src
  * @param {boolean} add_alpha
  */
-export function qcms_convert_array(transformer: number, src: Uint8Array | number[], add_alpha: boolean): void;
+export function qcms_convert_array(transformer: number, src: Uint8Array, add_alpha: boolean): void;
 /**
  * # Safety
  *
@@ -53,12 +53,12 @@ export function qcms_drop_transformer(transformer: number): void;
  * # Safety
  *
  * This function is called directly from JavaScript.
- * @param {Uint8Array | number[]} mem
+ * @param {Uint8Array} mem
  * @param {DataType} in_type
  * @param {Intent} intent
  * @returns {number}
  */
-export function qcms_transformer_from_memory(mem: Uint8Array | number[], in_type: DataType, intent: Intent): number;
+export function qcms_transformer_from_memory(mem: Uint8Array, in_type: DataType, intent: Intent): number;
 export type DataType = 0 | 1 | 2 | 3 | 4 | 5;
 /**
  * @enum {0 | 1 | 2 | 3 | 4 | 5}

@@ -4,11 +4,6 @@ export class GenericScripting {
     _ready: Promise<any>;
     ngxSandbox: any;
     createSandbox(data: any): Promise<void>;
-    /**
-     * @param {object} event - The event to dispatch.
-     * @returns {Promise<void>} Resolved after the synchronous sandbox dispatch,
-     *   without waiting for timers scheduled by the script.
-     */
-    dispatchEventInSandbox(event: object): Promise<void>;
+    dispatchEventInSandbox(event: any): Promise<void>;
     destroySandbox(): Promise<void>;
 }

@@ -59,11 +59,6 @@ export class DrawLayerBuilder {
     cancel(): void;
     _cancelled: boolean | undefined;
     setParent(parent: any): void;
-    /**
-     * @param {HTMLCanvasElement | null} [updatedCanvas]
-     *   Canvas whose pixels have changed.
-     */
-    refreshSelection(updatedCanvas?: HTMLCanvasElement | null): void;
     getDrawLayer(): null;
     #private;
 }

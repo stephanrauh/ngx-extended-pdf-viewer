@@ -3,8 +3,12 @@
  * like all the other DecodeStreams.
  */
 export class JpegStream extends DecodeStream {
+    static #isImageDecoderSupported: any;
     static get canUseImageDecoder(): any;
-    constructor(stream: any, maybeLength: any, params: any, pdfManager: any);
+    static setOptions({ isImageDecoderSupported }: {
+        isImageDecoderSupported?: boolean | undefined;
+    }): void;
+    constructor(stream: any, maybeLength: any, params: any);
     stream: any;
     dict: any;
     maybeLength: any;
@@ -12,7 +16,7 @@ export class JpegStream extends DecodeStream {
     get bytes(): any;
     ensureBuffer(requested: any): void;
     get jpegOptions(): any;
-    decodeImage(bytes: any): Promise<Uint8Array<ArrayBuffer>>;
+    decodeImage(bytes: any): Uint8Array<ArrayBuffer>;
     get canAsyncDecodeImageFromBuffer(): any;
     getTransferableImage(width: any, height: any): Promise<VideoFrame | null>;
     #private;

@@ -12,7 +12,7 @@ export class BasePDFPageView extends RenderableView {
     pageColors: null;
     recordedBBoxes: null;
     renderingQueue: null;
-    get _minDurationToUpdateCanvas(): any;
+    minDurationToUpdateCanvas: any;
     _createCanvas(onShow: any, hideUntilComplete?: boolean): {
         canvas: HTMLCanvasElement;
         prevCanvas: null;

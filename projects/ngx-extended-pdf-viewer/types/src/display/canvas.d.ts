@@ -1,11 +1,10 @@
 export class CanvasGraphics {
     static #SCALE_MATRIX: null;
     static #pathCaches: WeakMap<object, any>;
-    constructor(canvasCtx: any, commonObjs: any, objs: any, canvasFactory: any, filterFactory: any, { optionalContentConfig, markedContentStack, pixelRatio, enableWebGPU, }: {
+    constructor(canvasCtx: any, commonObjs: any, objs: any, canvasFactory: any, filterFactory: any, { optionalContentConfig, markedContentStack, pixelRatio, }: {
         optionalContentConfig: any;
         markedContentStack?: null | undefined;
-        pixelRatio: any;
-        enableWebGPU?: boolean | undefined;
+        pixelRatio?: number | undefined;
     }, annotationCanvasMap: any, pageColors: any, dependencyTracker: any, imagesTracker: any);
     ctx: any;
     current: CanvasExtraState;
@@ -32,8 +31,7 @@ export class CanvasGraphics {
     contentVisible: boolean;
     markedContentStack: never[];
     optionalContentConfig: any;
-    pixelRatio: any;
-    enableWebGPU: boolean;
+    pixelRatio: number;
     cachedPatterns: Map<any, any>;
     annotationCanvasMap: any;
     viewportScale: number;
@@ -85,7 +83,7 @@ export class CanvasGraphics {
     get inSMaskMode(): boolean;
     _clearPreparedSMask(): void;
     _ensurePreparedSMask(smask: any): void;
-    checkSMaskState(): void;
+    checkSMaskState(opIdx: any): void;
     _prepareSMaskCanvas(smask: any): void;
     /**
      * Bake the mask plus optional backdrop into a (w x h) canvas with the
@@ -122,7 +120,7 @@ export class CanvasGraphics {
      * that clipping paths and transformations remain correct when soft mask mode
      * ends.
      */
-    beginSMaskMode(): void;
+    beginSMaskMode(opIdx: any): void;
     smaskScratchCanvas: any;
     endSMaskMode(): void;
     compose(dirtyBox: any): void;
@@ -143,7 +141,7 @@ export class CanvasGraphics {
     save(opIdx: any): void;
     restore(opIdx: any): void;
     /**
-     * Preserves the clip, blend mode and transfer maps.
+     * Resets the graphics state, except the clip and the transfer maps.
      */
     resetGraphicsState(): void;
     transform(opIdx: any, a: any, b: any, c: any, d: any, e: any, f: any): void;
@@ -255,7 +253,6 @@ declare class CanvasExtraState {
     strokeAlpha: number;
     lineWidth: number;
     activeSMask: null;
-    blendMode: string;
     transferMaps: string;
     transferMapsFallback: null;
     minMax: Float32Array<ArrayBuffer>;

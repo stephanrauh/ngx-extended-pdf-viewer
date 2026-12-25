@@ -82,12 +82,6 @@ export class DrawingEditor extends AnnotationEditor {
      */
     static _getDrawingTarget(_parent: AnnotationEditorLayer, { target }: PointerEvent): HTMLElement;
     /**
-     * @param {AnnotationEditorLayer} _parent
-     * @param {HTMLElement} target
-     * @returns {DOMRect} Drawing bounds in viewport coordinates.
-     */
-    static _getDrawingBox(_parent: AnnotationEditorLayer, target: HTMLElement): DOMRect;
-    /**
      * @param {PointerEvent} event
      * @param {PointerEvent} [referenceEvent]
      * @returns {Array<number>}
@@ -161,6 +155,10 @@ export class DrawingEditor extends AnnotationEditor {
      * Update color and opacity atomically as one undoable command.
      */
     _updateColorAndOpacity(color: any, opacity: any, type?: any): void;
+    /** @inheritdoc */
+    _onTranslating(_x: any, _y: any): void;
+    /** @inheritdoc */
+    _onTranslated(): void;
     get _mustBeDisabledOnCommit(): boolean;
     /** @inheritdoc */
     onceAdded(focus: any): void;
@@ -171,18 +169,6 @@ export class DrawingEditor extends AnnotationEditor {
     rotate(parentRotation?: number): void;
     pointerover(): void;
     pointerleave(): void;
-    /** @inheritdoc */
-    get dragState(): {
-        innerMargin: any;
-        x: number;
-        y: number;
-        pageIndex: number;
-        pageDimensions: any[];
-        pageTranslation: any[];
-        pageRotation: number;
-    };
-    /** @inheritdoc */
-    _setParentAndPosition(parent: any, state: any, fixPosition: any): void;
     onScaleChanging(): void;
     /**
      * Create the drawing options.

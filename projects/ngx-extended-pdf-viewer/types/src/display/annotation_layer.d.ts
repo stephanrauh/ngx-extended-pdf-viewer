@@ -231,30 +231,7 @@ declare class AnnotationElement {
     private _createContainer;
     setRotation(angle: any, container?: HTMLElement | undefined): void;
     get _commonActions(): any;
-    /**
-     * Dispatch in the sandbox an event triggered by a DOM event.
-     * @param {object} detail
-     * @param {Event} event
-     */
-    _dispatchDOMEventInSandbox(detail: object, event: Event): void;
-    /**
-     * Whether a DOM event can trigger an action with an effect outside of the
-     * document: printing, saving, downloading or navigating.
-     * @param {Event} event
-     * @returns {boolean}
-     */
-    _isUserActivation(event: Event): boolean;
-    /**
-     * Notify the viewer of a possible layout change from a sandbox update.
-     */
-    _notifyLayoutChange(): void;
-    /**
-     * Apply the properties set by a script, reporting a possible layout change
-     * for the ones not in STATIC_SANDBOX_PROPERTIES.
-     * @param {object} actions - The actions specific to the element.
-     * @param {object} jsEvent - The event, with the properties in its detail.
-     */
-    _dispatchEventFromSandbox(actions: object, jsEvent: object): void;
+    _dispatchEventFromSandbox(actions: any, jsEvent: any): void;
     _setDefaultPropertiesFromJS(element: any): void;
     /**
      * Create quadrilaterals from the annotation's quadpoints.
