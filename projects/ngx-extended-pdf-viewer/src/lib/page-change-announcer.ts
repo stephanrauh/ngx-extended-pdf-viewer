@@ -101,7 +101,8 @@ export class PageChangeAnnouncer {
   }
 
   private onKeyDown(event: KeyboardEvent): void {
-    if (!PageChangeAnnouncer.isNavigationKey(event)) {
+    // #3326 the listener sees every key of the application, so it does nothing while the option is off
+    if (!this.isEnabled() || !PageChangeAnnouncer.isNavigationKey(event)) {
       return;
     }
     if (PageChangeAnnouncer.isTextEntry(event.target)) {
@@ -128,6 +129,9 @@ export class PageChangeAnnouncer {
   }
 
   private onClick(event: MouseEvent): void {
+    if (!this.isEnabled()) {
+      return;
+    }
     const target = event.target as Element | null;
     if (target?.closest?.('a, [role="link"], .thumbnail')) {
       this.expectNavigation();
@@ -135,11 +139,16 @@ export class PageChangeAnnouncer {
   }
 
   private static isNavigationKey(event: KeyboardEvent): boolean {
-    if (PageChangeAnnouncer.NAVIGATION_KEYS.has(event.key)) {
+    // #3326 Android keyboards, IMEs and autofill dispatch `keydown` as a plain Event without a `key`
+    const key: unknown = event.key;
+    if (typeof key !== 'string') {
+      return false;
+    }
+    if (PageChangeAnnouncer.NAVIGATION_KEYS.has(key)) {
       return true;
     }
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey;
-    return plain && PageChangeAnnouncer.NAVIGATION_LETTERS.has(event.key.toLowerCase());
+    return plain && PageChangeAnnouncer.NAVIGATION_LETTERS.has(key.toLowerCase());
   }
 
   private static isTextEntry(target: EventTarget | null): boolean {

@@ -269,6 +269,33 @@ describe('PageChangeAnnouncer', () => {
     expect(announce).not.toHaveBeenCalled();
   });
 
+  // #3326 Android keyboards, IMEs and autofill dispatch `keydown` as a plain Event without a `key`
+  it('ignores key events without a key', () => {
+    // jsdom doesn't rethrow an exception of a listener from dispatchEvent(); it reports it on `window`
+    const errors: unknown[] = [];
+    const onError = (event: ErrorEvent) => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    window.addEventListener('error', onError);
+    try {
+      window.dispatchEvent(new Event('keydown'));
+    } finally {
+      window.removeEventListener('error', onError);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("doesn't look at keys and clicks while the option is off", async () => {
+    enabled = false;
+    host.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }));
+    (host.querySelector('#link') as HTMLElement).click();
+    enabled = true;
+    changePage(2);
+    await settle();
+    expect(announce).not.toHaveBeenCalled();
+  });
+
   it('does nothing after destroy()', async () => {
     announcer.expectNavigation();
     changePage(3);
