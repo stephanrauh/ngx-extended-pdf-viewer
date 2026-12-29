@@ -1,1 +1,1 @@
-export const ngxExtendedPdfViewerVersion: "32.1.6";
+export const ngxExtendedPdfViewerVersion: "32.1.7";
