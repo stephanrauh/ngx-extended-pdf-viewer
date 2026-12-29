@@ -138,12 +138,16 @@ export class PdfSidebarContentComponent implements OnDestroy {
 
     this.replacePageNumberEverywhere(newElement, id.toString());
 
-    // Handle click on the thumbnail div itself (but not on checkboxes)
+    // Handle click on the thumbnail div itself (but not on the parts pdf.js handles)
     newElement.onclick = (event) => {
-      if (event.target instanceof HTMLInputElement) {
-        return; // Let pdf.js handle checkbox clicks
+      const target = event.target as Element;
+      // pdf.js handles clicks on the checkbox and on the image, including Shift+click, which selects a range of pages.
+      // Navigating here first would move the start of that range to the clicked page.
+      if (target instanceof HTMLInputElement || target.closest('.thumbnailImageContainer')) {
+        return;
       }
-      linkService.page = id;
+      // pdf.js updates the attribute when pages are moved or deleted
+      linkService.page = Number(newElement.getAttribute('page-number')) || id;
       return false;
     };
 
@@ -168,6 +172,11 @@ export class PdfSidebarContentComponent implements OnDestroy {
   }
 
   public onKeyDown(event: KeyboardEvent): void {
+    // pdf.js moves the focus with the arrow keys, and Shift+Space selects the pages from the current page to
+    // the focused one. So don't change the current page while the user holds Shift or walks through the checkboxes.
+    if (event.shiftKey || event.target instanceof HTMLInputElement) {
+      return;
+    }
     if (event.code === 'ArrowDown') {
       if (this.linkService) {
         if (event.ctrlKey || event.metaKey) {

@@ -289,6 +289,22 @@ describe('PdfSidebarContentComponent', () => {
       expect(event.preventDefault).toHaveBeenCalled();
     });
 
+    it.each(['ArrowDown', 'ArrowUp'])('should leave Shift+%s to pdf.js, which extends the page selection', (code) => {
+      const event = new KeyboardEvent('keydown', { code, shiftKey: true });
+      component.onKeyDown(event);
+
+      expect(mockLinkService.page).toBe(5);
+    });
+
+    it('should not change the page when the focus is on a checkbox', () => {
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.addEventListener('keydown', (event) => component.onKeyDown(event));
+      checkbox.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown' }));
+
+      expect(mockLinkService.page).toBe(5);
+    });
+
     it('should do nothing when linkService is undefined', () => {
       (component as any).linkService = undefined;
       const event = createKeyEvent('ArrowDown');
@@ -303,6 +319,40 @@ describe('PdfSidebarContentComponent', () => {
 
       expect(mockLinkService.page).toBe(5);
       expect(event.preventDefault).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('click on a thumbnail', () => {
+    function renderThumbnail(id: number) {
+      fixture.detectChanges();
+      initPdfViewer();
+      const container = document.createElement('div');
+      const linkService = { page: 1, pagesCount: 10 };
+      eventBus.dispatch('rendercustomthumbnail', { id, container, linkService, thumbPageTitlePromiseOrPageL10nArgs: '{}' });
+      return { linkService, thumbnail: container.firstElementChild as HTMLElement };
+    }
+
+    it('leaves clicks on the image to pdf.js, so Shift+click can select a range', () => {
+      const { linkService, thumbnail } = renderThumbnail(4);
+      thumbnail.querySelector('img')!.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true }));
+      thumbnail.querySelector('.thumbnailImageContainer')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+      expect(linkService.page).toBe(1);
+    });
+
+    it('navigates when the user clicks next to the image', () => {
+      const { linkService, thumbnail } = renderThumbnail(4);
+      thumbnail.click();
+
+      expect(linkService.page).toBe(4);
+    });
+
+    it('navigates to the current position of a page that has been moved', () => {
+      const { linkService, thumbnail } = renderThumbnail(4);
+      thumbnail.setAttribute('page-number', '2'); // that's what pdf.js does after moving the page
+      thumbnail.click();
+
+      expect(linkService.page).toBe(2);
     });
   });
 
