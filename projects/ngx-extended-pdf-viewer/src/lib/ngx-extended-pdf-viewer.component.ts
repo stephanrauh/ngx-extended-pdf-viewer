@@ -46,7 +46,7 @@ import { TextLayerRenderedEvent } from './events/textlayer-rendered';
 import { NgxExtendedPdfViewerService } from './ngx-extended-pdf-viewer.service';
 import { PdfCursorTools } from './options/pdf-cursor-tools';
 import { assetsUrl, getVersionSuffix, isPdfjsVersionAtLeast, pdfDefaultOptions } from './options/pdf-default-options';
-import { PageViewModeType, ScrollModeChangedEvent, ScrollModeType } from './options/pdf-viewer';
+import { IPDFRenderingQueue, PageViewModeType, ScrollModeChangedEvent, ScrollModeType } from './options/pdf-viewer';
 import { IPDFViewerApplication, PDFDocumentProxy, PDFPageProxy } from './options/pdf-viewer-application';
 import { IPDFViewerApplicationOptions } from './options/pdf-viewer-application-options';
 // #3258 modified by ngx-extended-pdf-viewer
@@ -121,6 +121,18 @@ export function isIOS(): boolean {
     // iPad on iOS 13+ detection (reports as Mac)
     (userAgent.includes('Mac') && 'ontouchend' in document)
   );
+}
+
+/**
+ * #3328 pdf.js releases memory when a viewer has been idle for 30 seconds. It doesn't cancel this timer when the
+ * viewer is closed. The next viewer reuses the same PDFViewerApplication, so the timer of the destroyed viewer
+ * cleaned up the document of the new one, and failed with "startCleanup: Page 1 is currently rendering".
+ * renderHighestPriority() cancels the timer. A viewer that claims to be rendering keeps it from rendering
+ * anything or starting the timer again.
+ */
+function cancelIdleCleanup(renderingQueue: IPDFRenderingQueue | undefined): void {
+  renderingQueue?.setViewer({ forceRendering: () => true });
+  renderingQueue?.renderHighestPriority();
 }
 
 @Component({
@@ -3760,6 +3772,7 @@ export class NgxExtendedPdfViewerComponent implements OnInit, OnDestroy, NgxHasH
           PDFViewerApplication.ngxConsole.reset();
         }
         PDFViewerApplication.pdfViewer?.destroyBookMode();
+        cancelIdleCleanup(PDFViewerApplication.pdfViewer?.renderingQueue);
         PDFViewerApplication.pdfViewer?.stopRendering();
         PDFViewerApplication.pdfThumbnailViewer?.stopRendering();
         delete PDFViewerApplication.ngxKeyboardManager;

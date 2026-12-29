@@ -363,6 +363,27 @@ describe('NgxExtendedPdfViewerComponent', () => {
       expect(component['notificationService'].onPDFJSInitSignal()).toBeUndefined();
     });
 
+    it('cancels the idle cleanup of pdf.js, so it cannot hit the document of the next viewer (#3328)', async () => {
+      const app = component['pdfScriptLoaderService'].PDFViewerApplication;
+      const calls: string[] = [];
+      let viewer: { forceRendering(): boolean } | undefined;
+      (app.pdfViewer as any).renderingQueue = {
+        setViewer: (v: typeof viewer) => {
+          viewer = v;
+          calls.push('setViewer');
+        },
+        renderHighestPriority: () => calls.push('renderHighestPriority'),
+      };
+      (app.close as jest.Mock).mockImplementation(async () => void calls.push('close'));
+
+      component.ngOnDestroy();
+      await flushCleanup();
+
+      expect(calls).toEqual(['setViewer', 'renderHighestPriority', 'close']);
+      // pdf.js neither renders nor restarts the timer if the viewer says it's still rendering
+      expect(viewer!.forceRendering()).toBe(true);
+    });
+
     it('aborts the event bus listeners synchronously, before the async teardown', () => {
       const abortController = new AbortController();
       const abortSpy = jest.spyOn(abortController, 'abort');

@@ -23,7 +23,9 @@ export interface ScrollModeChangedEvent {
 }
 export interface IPDFRenderingQueue {
   getHighestPriority(visiblePage: Array<any>, pages: Array<any>, scrolledDown: boolean, preRenderExtra: boolean): any;
+  renderHighestPriority(currentlyVisiblePages?: any): void;
   renderView(pageView: any): void; // Added for iOS canvas optimization
+  setViewer(pdfViewer: { forceRendering(currentlyVisiblePages?: any): boolean }): void;
 }
 
 export interface IPDFViewer {
