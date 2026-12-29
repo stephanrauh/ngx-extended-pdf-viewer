@@ -242,6 +242,16 @@ pdfjs-highlight-floating-button1 =
     .aria-label = Sklerijennañ
     .title = Sklerijennañ
 pdfjs-highlight-floating-button-label = Sklerijennañ
+pdfjs-editor-signature-button =
+    .title = Ouzhpennañ ur sinadur
+pdfjs-editor-signature-button-label = Ouzhpennañ ur sinadur
+
+## Remove button for the various kind of editor.
+
+pdfjs-editor-remove-stamp-button =
+    .title = Dilemel ar skeudenn
+pdfjs-editor-remove-signature-button =
+    .title = Dilemel ar sinadur
 
 ##
 
@@ -256,6 +266,18 @@ pdfjs-editor-stamp-add-image-button =
 pdfjs-editor-stamp-add-image-button-label = Ouzhpennañ ur skeudenn
 # This refers to the thickness of the line used for free highlighting (not bound to text)
 pdfjs-editor-free-highlight-thickness-input = Tevded
+pdfjs-editor-signature-add-signature-button =
+    .title = Ouzhpennañ ur sinadur nevez
+pdfjs-editor-signature-add-signature-button-label = Ouzhpennañ ur sinadur nevez
+# Used on the button to use an already saved signature.
+# Variables:
+#   $description (String) - a string describing/labeling the signature.
+pdfjs-editor-add-saved-signature-button =
+    .title = Sinadur enrollet: { $description }
+pdfjs-editor-comments-sidebar-close-button =
+    .aria-label = Serriñ ar varrenn gostez
+    .title = Serriñ ar varrenn gostez
+pdfjs-editor-comments-sidebar-close-button-label = Serriñ ar varrenn gostez
 
 ## Alt-text dialog
 
@@ -297,6 +319,173 @@ pdfjs-editor-new-alt-text-error-close-button = Serriñ
 ## Image alt-text settings
 
 pdfjs-editor-alt-text-settings-close-button = Serriñ
+
+## Accessibility labels (announced by screen readers) for objects added to the editor.
+
+pdfjs-editor-freetext-added-alert = Testenn ouzhpennet
+pdfjs-editor-ink-added-alert = Tresadenn ouzhpennet
+pdfjs-editor-stamp-added-alert = Skeudenn ouzhpennet
+pdfjs-editor-signature-added-alert = Sinadur ouzhpennet
+
+## "Annotations removed" bar
+
+pdfjs-editor-undo-bar-message-freetext = Testenn dilamet
+pdfjs-editor-undo-bar-message-ink = Tresadenn dilamet
+pdfjs-editor-undo-bar-message-stamp = Skeudenn dilamet
+pdfjs-editor-undo-bar-message-signature = Sinadur dilamet
+pdfjs-editor-undo-bar-message-comment = Evezhiadenn dilamet
+pdfjs-editor-undo-bar-undo-button =
+    .title = Dizober
+pdfjs-editor-undo-bar-undo-button-label = Dizober
+pdfjs-editor-undo-bar-close-button =
+    .title = Serriñ
+pdfjs-editor-undo-bar-close-button-label = Serriñ
+
+## Add a signature dialog
+
+pdfjs-editor-add-signature-dialog-title = Ouzhpennañ ur sinadur
+
+## Tab names
+
+pdfjs-editor-add-signature-image-button = Skeudenn
+    .title = Skeudenn
+
+## Tab panels
+
+pdfjs-editor-add-signature-draw-placeholder = Tresit ho sinadur
+
+## Controls
+
+pdfjs-editor-add-signature-description-default-when-drawing = Sinadur
+pdfjs-editor-add-signature-clear-button-label = Diverkañ ar sinadur
+pdfjs-editor-add-signature-clear-button =
+    .title = Diverkañ ar sinadur
+pdfjs-editor-add-signature-save-checkbox = Enrollañ ar sinadur
+pdfjs-editor-add-signature-error-close-button = Serriñ
+
+## Dialog buttons
+
+pdfjs-editor-add-signature-cancel-button = Nullañ
+pdfjs-editor-add-signature-add-button = Ouzhpennañ
+
+## Comment popup
+
+pdfjs-editor-edit-comment-popup-button-label = Kemmañ an evezhiadenn
+pdfjs-editor-edit-comment-popup-button =
+    .title = Kemmañ an evezhiadenn
+
+##  Edit a comment dialog
+
+# An existing comment is edited
+pdfjs-editor-edit-comment-dialog-title-when-editing = Kemmañ an evezhiadenn
+# No existing comment
+pdfjs-editor-edit-comment-dialog-title-when-adding = Ouzhpennañ un evezhiadenn
+pdfjs-editor-edit-comment-dialog-save-button-when-adding = Ouzhpennañ
+pdfjs-editor-edit-comment-dialog-text-input =
+    .placeholder = Stagañ da skrivañ…
+pdfjs-editor-edit-comment-dialog-cancel-button = Nullañ
+
+## Edit a comment button in the editor toolbar
+
+pdfjs-editor-add-comment-button =
+    .title = Ouzhpennañ un evezhiadenn
+
+## The view manager is a sidebar displaying different views:
+##  - thumbnails;
+##  - outline;
+##  - attachments;
+##  - layers.
+## The thumbnails view is used to edit the pdf: remove/insert pages, ...
+
+pdfjs-toggle-views-manager-button1-label = Merañ ar pajennoù
+pdfjs-views-manager-sidebar =
+    .aria-label = Barrenn gostez
+pdfjs-views-manager-view-selector-button =
+    .title = Gwelioù
+pdfjs-views-manager-view-selector-button-label = Gwelioù
+pdfjs-views-manager-pages-title = Pajennoù
+pdfjs-views-manager-pages-option-label = Pajennoù
+pdfjs-views-manager-layers-option-label = Gwiskadoù
+pdfjs-views-manager-add-file-button =
+    .title = Ouzhpennañ ur restr
+pdfjs-views-manager-add-file-button-label = Ouzhpennañ ur restr
+# Variables:
+#   $count (Number) - the number of selected pages.
+pdfjs-views-manager-pages-status-action-label =
+    { $count ->
+        [one] { $count } diuzet
+        [two] { $count } diuzet
+        [few] { $count } diuzet
+        [many] { $count } diuzet
+       *[other] { $count } diuzet
+    }
+pdfjs-views-manager-pages-status-none-action-label = Diuzañ pajennoù
+pdfjs-views-manager-pages-status-action-button-label = Merañ
+pdfjs-views-manager-pages-status-copy-button-label = Eilañ
+pdfjs-views-manager-pages-status-cut-button-label = Troc’hañ
+pdfjs-views-manager-pages-status-delete-button-label = Dilemel
+pdfjs-views-manager-pages-status-export-selected-button-label = Ezporzhiañ an diuzad…
+# Variables:
+#   $count (Number) - the number of selected pages to be cut.
+pdfjs-views-manager-status-undo-cut-label =
+    { $count ->
+        [one] 1 bajenn troc’het
+        [two] { $count } bajenn troc’het
+        [few] { $count } fajenn troc’het
+        [many] { $count } fajenn troc’het
+       *[other] { $count } a bajennoù troc’het
+    }
+# Variables:
+#   $count (Number) - the number of selected pages to be copied.
+pdfjs-views-manager-pages-status-undo-copy-label =
+    { $count ->
+        [one] 1 bajenn eilet
+        [two] { $count } bajenn eilet
+        [few] { $count } fajenn eilet
+        [many] { $count } fajenn eilet
+       *[other] { $count } a bajennoù eilet
+    }
+# Variables:
+#   $count (Number) - the number of selected pages to be deleted.
+pdfjs-views-manager-pages-status-undo-delete-label =
+    { $count ->
+        [one] 1 bajenn dilamet
+        [two] { $count } bajenn dilamet
+        [few] { $count } fajenn dilamet
+        [many] { $count } fajenn dilamet
+       *[other] { $count } a bajennoù dilamet
+    }
+pdfjs-views-manager-status-undo-button-label = Dizober
+pdfjs-views-manager-status-done-button-label = Graet
+pdfjs-views-manager-status-close-button =
+    .title = Serriñ
+pdfjs-views-manager-status-close-button-label = Serriñ
+pdfjs-views-manager-paste-button-label = Pegañ
+pdfjs-views-manager-paste-button-before =
+    .title = Pegañ a-raok ar bajenn gentañ
+# Variables:
+#   $page (Number) - the page number after which the paste button is.
+pdfjs-views-manager-paste-button-after =
+    .title = Pegañ goude ar bajenn { $page }
+# Badge used to promote a new feature in the UI, keep it as short as possible.
+# It's spelled uppercase for English, but it can be translated as usual.
+pdfjs-new-badge-content = NEVEZ
+pdfjs-toggle-views-manager-button1 =
+    .title = Merañ ar pajennoù
+
+## Main menu for adding/removing signatures
+
+pdfjs-editor-delete-signature-button1 =
+    .title = Dilemel ar sinadur enrollet
+pdfjs-editor-delete-signature-button-label1 = Dilemel ar sinadur enrollet
+
+## Editor toolbar
+
+pdfjs-editor-add-signature-edit-button-label = Kemmañ an deskrivadur
+
+## Edit signature description dialog
+
+pdfjs-editor-edit-signature-dialog-title = Kemmañ an deskrivadur
 
 # Additional translations for ngx-extended-pdf-viewer (br)
 pdfjs-toggle-sidebar-button =
@@ -354,9 +543,6 @@ pdfjs-editor-comment-button =
     .title = Comment
     .aria-label = Comment
 pdfjs-editor-comment-button-label = Comment
-pdfjs-editor-signature-button =
-    .title = Add signature
-pdfjs-editor-signature-button-label = Add signature
 pdfjs-editor-highlight-editor =
     .aria-label = Highlight editor
 pdfjs-editor-ink-editor =
@@ -372,21 +558,12 @@ pdfjs-editor-remove-ink-button =
     .title = Remove drawing
 pdfjs-editor-remove-freetext-button =
     .title = Remove text
-pdfjs-editor-remove-stamp-button =
-    .title = Remove image
 pdfjs-editor-remove-highlight-button =
     .title = Remove highlight
-pdfjs-editor-remove-signature-button =
-    .title = Remove signature
 pdfjs-editor-free-highlight-thickness-title =
     .title = Change thickness when highlighting items other than text
 pdfjs-editor-add-signature-container =
     .aria-label = Signature controls and saved signatures
-pdfjs-editor-signature-add-signature-button =
-    .title = Add new signature
-pdfjs-editor-signature-add-signature-button-label = Add new signature
-pdfjs-editor-add-saved-signature-button =
-    .title = Saved signature: { $description }
 pdfjs-free-text2 =
     .aria-label = Text Editor
     .default-content = Start typing…
@@ -395,10 +572,6 @@ pdfjs-editor-comments-sidebar-title =
         [one] Comment
        *[other] Comments
     }
-pdfjs-editor-comments-sidebar-close-button =
-    .title = Close the sidebar
-    .aria-label = Close the sidebar
-pdfjs-editor-comments-sidebar-close-button-label = Close the sidebar
 pdfjs-editor-comments-sidebar-no-comments1 = See something noteworthy? Highlight it and leave a comment.
 pdfjs-editor-comments-sidebar-no-comments-link = Learn more
 pdfjs-editor-alt-text-button =
@@ -465,27 +638,12 @@ pdfjs-editor-alt-text-settings-editor-title = Alt text editor
 pdfjs-editor-alt-text-settings-show-dialog-button-label = Show alt text editor right away when adding an image
 pdfjs-editor-alt-text-settings-show-dialog-description = Helps you make sure all your images have alt text.
 pdfjs-editor-highlight-added-alert = Highlight added
-pdfjs-editor-freetext-added-alert = Text added
-pdfjs-editor-ink-added-alert = Drawing added
-pdfjs-editor-stamp-added-alert = Image added
-pdfjs-editor-signature-added-alert = Signature added
 pdfjs-editor-undo-bar-message-highlight = Highlight removed
-pdfjs-editor-undo-bar-message-freetext = Text removed
-pdfjs-editor-undo-bar-message-ink = Drawing removed
-pdfjs-editor-undo-bar-message-stamp = Image removed
-pdfjs-editor-undo-bar-message-signature = Signature removed
-pdfjs-editor-undo-bar-message-comment = Comment removed
 pdfjs-editor-undo-bar-message-multiple =
     { $count ->
         [one] { $count } annotation removed
        *[other] { $count } annotations removed
     }
-pdfjs-editor-undo-bar-undo-button =
-    .title = Undo
-pdfjs-editor-undo-bar-undo-button-label = Undo
-pdfjs-editor-undo-bar-close-button =
-    .title = Close
-pdfjs-editor-undo-bar-close-button-label = Close
 pdfjs-editor-undo-button =
     .title = Undo
 pdfjs-editor-undo-button-label = Undo
@@ -493,17 +651,13 @@ pdfjs-editor-redo-button =
     .title = Redo
 pdfjs-editor-redo-button-label = Redo
 pdfjs-editor-add-signature-dialog-label = This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.
-pdfjs-editor-add-signature-dialog-title = Add a signature
 pdfjs-editor-add-signature-type-button = Type
     .title = Type
 pdfjs-editor-add-signature-draw-button = Draw
     .title = Draw
-pdfjs-editor-add-signature-image-button = Image
-    .title = Image
 pdfjs-editor-add-signature-type-input =
     .aria-label = Type your signature
     .placeholder = Type your signature
-pdfjs-editor-add-signature-draw-placeholder = Draw your signature
 pdfjs-editor-add-signature-draw-thickness-range-label = Thickness
 pdfjs-editor-add-signature-draw-thickness-range =
     .title = Drawing thickness: { $thickness }
@@ -516,104 +670,29 @@ pdfjs-editor-add-signature-image-browse-link =
 pdfjs-editor-add-signature-description-label = Description (alt text)
 pdfjs-editor-add-signature-description-input =
     .title = Description (alt text)
-pdfjs-editor-add-signature-description-default-when-drawing = Signature
-pdfjs-editor-add-signature-clear-button-label = Clear signature
-pdfjs-editor-add-signature-clear-button =
-    .title = Clear signature
-pdfjs-editor-add-signature-save-checkbox = Save signature
 pdfjs-editor-add-signature-save-warning-message = You’ve reached the limit of 5 saved signatures. Remove one to save more.
 pdfjs-editor-add-signature-image-upload-error-title = Couldn’t upload image
 pdfjs-editor-add-signature-image-upload-error-description = Check your network connection or try another image.
 pdfjs-editor-add-signature-image-no-data-error-title = Can’t convert this image into a signature
 pdfjs-editor-add-signature-image-no-data-error-description = Please try uploading a different image.
-pdfjs-editor-add-signature-error-close-button = Close
-pdfjs-editor-add-signature-cancel-button = Cancel
-pdfjs-editor-add-signature-add-button = Add
-pdfjs-editor-delete-signature-button1 =
-    .title = Remove saved signature
-pdfjs-editor-delete-signature-button-label1 = Remove saved signature
-pdfjs-editor-add-signature-edit-button-label = Edit description
-pdfjs-editor-edit-signature-dialog-title = Edit description
 pdfjs-editor-edit-signature-update-button = Update
 pdfjs-show-comment-button =
     .title = Show comment
-pdfjs-editor-edit-comment-popup-button-label = Edit comment
-pdfjs-editor-edit-comment-popup-button =
-    .title = Edit comment
 pdfjs-editor-delete-comment-popup-button-label = Remove comment
 pdfjs-editor-delete-comment-popup-button =
     .title = Remove comment
-pdfjs-editor-edit-comment-dialog-title-when-editing = Edit comment
 pdfjs-editor-edit-comment-dialog-save-button-when-editing = Update
-pdfjs-editor-edit-comment-dialog-title-when-adding = Add comment
-pdfjs-editor-edit-comment-dialog-save-button-when-adding = Add
-pdfjs-editor-edit-comment-dialog-text-input =
-    .placeholder = Start typing…
-pdfjs-editor-edit-comment-dialog-cancel-button = Cancel
-pdfjs-editor-add-comment-button =
-    .title = Add comment
-pdfjs-toggle-views-manager-button1 =
-    .title = Manage pages
 pdfjs-toggle-views-manager-notification-button =
     .title = Toggle Sidebar (document contains thumbnails/outline/attachments/layers)
-pdfjs-toggle-views-manager-button1-label = Manage pages
-pdfjs-views-manager-sidebar =
-    .aria-label = Sidebar
 pdfjs-views-manager-sidebar-resizer =
     .aria-label = Sidebar resizer
-pdfjs-views-manager-view-selector-button =
-    .title = Views
-pdfjs-views-manager-view-selector-button-label = Views
-pdfjs-views-manager-pages-title = Pages
 pdfjs-views-manager-outlines-title1 = Document outline
     .title = Document outline (double-click to expand/collapse all items)
 pdfjs-views-manager-attachments-title = Attachments
 pdfjs-views-manager-layers-title1 = Layers
     .title = Layers (double-click to reset all layers to the default state)
-pdfjs-views-manager-pages-option-label = Pages
 pdfjs-views-manager-outlines-option-label = Document outline
 pdfjs-views-manager-attachments-option-label = Attachments
-pdfjs-views-manager-layers-option-label = Layers
-pdfjs-views-manager-add-file-button =
-    .title = Add file
-pdfjs-views-manager-add-file-button-label = Add file
-pdfjs-views-manager-pages-status-action-label =
-    { $count ->
-        [one] { $count } selected
-        *[other] { $count } selected
-    }
-pdfjs-views-manager-pages-status-none-action-label = Select pages
-pdfjs-views-manager-pages-status-action-button-label = Manage
-pdfjs-views-manager-pages-status-copy-button-label = Copy
-pdfjs-views-manager-pages-status-cut-button-label = Cut
-pdfjs-views-manager-pages-status-delete-button-label = Delete
-pdfjs-views-manager-pages-status-export-selected-button-label = Export selected…
-pdfjs-views-manager-status-undo-cut-label =
-    { $count ->
-        [one] 1 page cut
-        *[other] { $count } pages cut
-    }
-pdfjs-views-manager-pages-status-undo-copy-label =
-    { $count ->
-        [one] 1 page copied
-        *[other] { $count } pages copied
-    }
-pdfjs-views-manager-pages-status-undo-delete-label =
-    { $count ->
-        [one] 1 page deleted
-        *[other] { $count } pages deleted
-    }
-pdfjs-views-manager-status-undo-button-label = Undo
-pdfjs-views-manager-status-done-button-label = Done
-pdfjs-views-manager-status-close-button =
-    .title = Close
-pdfjs-views-manager-status-close-button-label = Close
-pdfjs-views-manager-paste-button-label = Paste
-pdfjs-views-manager-paste-button-before =
-    .title = Paste before the first page
-pdfjs-views-manager-paste-button-after =
-    .title = Paste after page { $page }
-pdfjs-new-badge-content = NEW
 pdfjs-views-manager-waiting-for-file = Uploading file…
 pdfjs-digital-signature-properties-button =
     .title = Digital signature properties
